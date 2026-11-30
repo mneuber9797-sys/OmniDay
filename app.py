@@ -442,13 +442,13 @@ def inject_lotr_css() -> None:
         letter-spacing: 0.06em;
     }
 
-    /* Pompöse ritterliche Schatztruhe */
+    /* Pompöse platinfarbene Schatztruhe mit Diamanten */
     .treasury-box {
-        background: radial-gradient(circle at 30% 30%, rgba(212, 175, 55, 0.14), rgba(20, 15, 11, 0.98) 72%);
-        border: 2px solid #c59b27;
+        background: radial-gradient(circle at 26% 35%, rgba(186, 230, 253, 0.16), rgba(20, 17, 15, 0.98) 72%);
+        border: 2px solid #cbd5e1;
         border-radius: 14px;
         padding: 18px 20px;
-        box-shadow: 0 0 24px rgba(212, 175, 55, 0.18), inset 0 0 22px rgba(0, 0, 0, 0.8);
+        box-shadow: 0 0 26px rgba(186, 230, 253, 0.22), inset 0 0 22px rgba(0, 0, 0, 0.82);
         display: flex;
         align-items: center;
         gap: 20px;
@@ -456,11 +456,11 @@ def inject_lotr_css() -> None:
     }
 
     .chest-svg-wrap {
-        flex: 0 0 135px;
+        flex: 0 0 138px;
         display: flex;
         align-items: center;
         justify-content: center;
-        filter: drop-shadow(0 0 14px rgba(244, 208, 111, 0.45));
+        filter: drop-shadow(0 0 16px rgba(186, 230, 253, 0.55));
     }
 
     .treasury-coins {
@@ -505,8 +505,13 @@ def inject_lotr_css() -> None:
         font-family: 'Cinzel', serif;
         font-size: 1.5rem;
         font-weight: 900;
-        color: #ffe066;
+        color: #ffd700;
+        text-shadow: 0 0 12px rgba(255, 215, 0, 0.5);
+        display: flex;
+        align-items: center;
+        gap: 8px;
         line-height: 1.1;
+        margin-bottom: 3px;
     }
 
     .coin-val-silver {
@@ -514,7 +519,12 @@ def inject_lotr_css() -> None:
         font-size: 1.5rem;
         font-weight: 900;
         color: #e6eef8;
+        text-shadow: 0 0 10px rgba(226, 232, 240, 0.35);
+        display: flex;
+        align-items: center;
+        gap: 8px;
         line-height: 1.1;
+        margin-bottom: 3px;
     }
 
     .coin-lbl {
@@ -691,7 +701,20 @@ def inject_lotr_css() -> None:
         display: flex;
         flex-direction: column;
         align-items: center;
+        justify-content: space-between;
+        height: 100%;
+        box-sizing: border-box;
         box-shadow: inset 0 0 24px rgba(0, 0, 0, 0.85);
+    }
+
+    .tower-header {
+        width: 100%;
+        min-height: 88px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 8px;
     }
 
     .tower-title {
@@ -699,14 +722,15 @@ def inject_lotr_css() -> None:
         font-size: 0.98rem;
         font-weight: 800;
         text-align: center;
-        margin-bottom: 2px;
+        line-height: 1.25;
+        margin-bottom: 4px;
     }
 
     .tower-sub {
         font-size: 0.84rem;
         color: #bfb099;
         text-align: center;
-        margin-bottom: 10px;
+        line-height: 1.25;
     }
 
     .tower-battlements {
@@ -780,12 +804,18 @@ def inject_lotr_css() -> None:
 
     .tower-pedestal {
         width: 96%;
-        margin-top: 6px;
+        min-height: 66px;
+        margin-top: 8px;
         padding: 8px 10px;
         border-radius: 6px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
         text-align: center;
         font-family: 'Cinzel', serif;
         font-size: 0.8rem;
+        box-sizing: border-box;
     }
 
     /* 1. Turm: Dunkel mit Feuerelementen (Kaufmann) */
@@ -953,47 +983,131 @@ def inject_lotr_css() -> None:
     st.markdown(clean_html(css), unsafe_allow_html=True)
 
 
-def render_knightly_chest_svg() -> str:
-    """Detailreiche SVG-Illustration einer pompösen ritterlichen Schatztruhe."""
+def render_gold_coin_svg() -> str:
+    """Leuchtend goldene Münze als scharfes Vektor-Icon."""
     return """
-    <svg width="130" height="118" viewBox="0 0 140 126" xmlns="http://www.w3.org/2000/svg">
+    <svg width="26" height="26" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
         <defs>
-            <linearGradient id="woodGrad" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#6b3a19"/>
-                <stop offset="50%" stop-color="#47230d"/>
-                <stop offset="100%" stop-color="#291205"/>
+            <radialGradient id="pureGoldCoin" cx="35%" cy="30%" r="70%">
+                <stop offset="0%" stop-color="#fff9c4"/>
+                <stop offset="35%" stop-color="#ffd700"/>
+                <stop offset="78%" stop-color="#e09f00"/>
+                <stop offset="100%" stop-color="#996500"/>
+            </radialGradient>
+            <linearGradient id="goldCoinRim" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#fff4a3"/>
+                <stop offset="100%" stop-color="#b87d00"/>
             </linearGradient>
-            <linearGradient id="goldTrim" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stop-color="#fff3b0"/>
-                <stop offset="45%" stop-color="#ffd700"/>
-                <stop offset="100%" stop-color="#9e7411"/>
-            </linearGradient>
-            <radialGradient id="treasureGlow" cx="50%" cy="50%" r="50%">
-                <stop offset="0%" stop-color="#ffe875" stop-opacity="0.95"/>
-                <stop offset="100%" stop-color="#ff9900" stop-opacity="0"/>
+        </defs>
+        <circle cx="16" cy="16" r="14.5" fill="url(#pureGoldCoin)" stroke="url(#goldCoinRim)" stroke-width="1.8"/>
+        <circle cx="16" cy="16" r="10.8" fill="none" stroke="#fff2a6" stroke-width="1" stroke-opacity="0.75"/>
+        <polygon points="16,7.5 18.2,13.2 24.2,13.5 19.5,17.2 21.1,23 16,19.6 10.9,23 12.5,17.2 7.8,13.5 13.8,13.2" fill="#fff6b8" stroke="#b37700" stroke-width="0.7"/>
+    </svg>
+    """
+
+
+def render_silver_coin_svg() -> str:
+    """Glänzende Silbermünze als passendes Vektor-Icon."""
+    return """
+    <svg width="26" height="26" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+            <radialGradient id="pureSilverCoin" cx="35%" cy="30%" r="70%">
+                <stop offset="0%" stop-color="#ffffff"/>
+                <stop offset="40%" stop-color="#dce4ee"/>
+                <stop offset="80%" stop-color="#9aa8ba"/>
+                <stop offset="100%" stop-color="#5d6a7a"/>
             </radialGradient>
         </defs>
-        <ellipse cx="70" cy="54" rx="58" ry="26" fill="url(#treasureGlow)"/>
-        <!-- Gewölbter Truhendeckel -->
-        <path d="M16 48 C16 18, 124 18, 124 48 Z" fill="url(#woodGrad)" stroke="url(#goldTrim)" stroke-width="4"/>
-        <rect x="38" y="23" width="10" height="25" fill="url(#goldTrim)" rx="2"/>
-        <rect x="92" y="23" width="10" height="25" fill="url(#goldTrim)" rx="2"/>
-        <!-- Funkelnde Münzen im Spalt -->
-        <circle cx="46" cy="49" r="6" fill="#ffd700"/>
-        <circle cx="58" cy="47" r="7" fill="#fff099"/>
-        <circle cx="71" cy="47" r="7" fill="#ffd700"/>
-        <circle cx="84" cy="48" r="6" fill="#e6eef8"/>
-        <circle cx="95" cy="49" r="6" fill="#ffd700"/>
-        <!-- Unterteil der Rittertruhe -->
-        <rect x="14" y="50" width="112" height="62" rx="6" fill="url(#woodGrad)" stroke="url(#goldTrim)" stroke-width="4"/>
-        <!-- Eiserne & goldene Beschläge -->
-        <rect x="38" y="50" width="10" height="62" fill="url(#goldTrim)"/>
-        <rect x="92" y="50" width="10" height="62" fill="url(#goldTrim)"/>
-        <rect x="14" y="76" width="112" height="7" fill="url(#goldTrim)"/>
-        <!-- Ritterliches Wappenschloss -->
-        <path d="M58 64 L82 64 L82 85 L70 97 L58 85 Z" fill="url(#goldTrim)" stroke="#2b1b04" stroke-width="2"/>
-        <circle cx="70" cy="76" r="3.2" fill="#1f1204"/>
-        <path d="M68.2 77 L71.8 77 L73 86 L67 86 Z" fill="#1f1204"/>
+        <circle cx="16" cy="16" r="14.5" fill="url(#pureSilverCoin)" stroke="#f1f5f9" stroke-width="1.6"/>
+        <circle cx="16" cy="16" r="10.8" fill="none" stroke="#ffffff" stroke-width="1" stroke-opacity="0.7"/>
+        <polygon points="16,8 18.4,13.6 24,16 18.4,18.4 16,24 13.6,18.4 8,16 13.6,13.6" fill="#ffffff" stroke="#64748b" stroke-width="0.7"/>
+    </svg>
+    """
+
+
+def render_knightly_chest_svg() -> str:
+    """Pompöse platinfarbene ritterliche Schatztruhe besetzt mit funkelnden Diamanten."""
+    return """
+    <svg width="134" height="122" viewBox="0 0 144 130" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+            <linearGradient id="platinumBody" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#e2e8f0"/>
+                <stop offset="35%" stop-color="#b8c4d4"/>
+                <stop offset="72%" stop-color="#7c8b9e"/>
+                <stop offset="100%" stop-color="#475569"/>
+            </linearGradient>
+            <linearGradient id="platinumLid" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#f8fafc"/>
+                <stop offset="48%" stop-color="#cbd5e1"/>
+                <stop offset="100%" stop-color="#64748b"/>
+            </linearGradient>
+            <linearGradient id="platinumTrim" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#ffffff"/>
+                <stop offset="45%" stop-color="#e2e8f0"/>
+                <stop offset="80%" stop-color="#94a3b8"/>
+                <stop offset="100%" stop-color="#475569"/>
+            </linearGradient>
+            <linearGradient id="diamondGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#ffffff"/>
+                <stop offset="45%" stop-color="#bae6fd"/>
+                <stop offset="80%" stop-color="#38bdf8"/>
+                <stop offset="100%" stop-color="#0284c7"/>
+            </linearGradient>
+            <radialGradient id="diamondAura" cx="50%" cy="48%" r="52%">
+                <stop offset="0%" stop-color="#e0f2fe" stop-opacity="0.9"/>
+                <stop offset="55%" stop-color="#7dd3fc" stop-opacity="0.28"/>
+                <stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
+            </radialGradient>
+        </defs>
+
+        <!-- Kühler Diamant- & Platinglanz im Hintergrund -->
+        <ellipse cx="72" cy="56" rx="64" ry="32" fill="url(#diamondAura)"/>
+
+        <!-- Gewölbter Platin-Truhendeckel -->
+        <path d="M16 50 C16 17, 128 17, 128 50 Z" fill="url(#platinumLid)" stroke="url(#platinumTrim)" stroke-width="3.8"/>
+        <!-- Platin-Beschläge auf dem Deckel -->
+        <rect x="37" y="23" width="11" height="27" fill="url(#platinumTrim)" stroke="#475569" stroke-width="1" rx="2"/>
+        <rect x="96" y="23" width="11" height="27" fill="url(#platinumTrim)" stroke="#475569" stroke-width="1" rx="2"/>
+        <rect x="65" y="19" width="14" height="31" fill="url(#platinumTrim)" stroke="#475569" stroke-width="1" rx="2"/>
+
+        <!-- Funkelnde Schätze im Truhenspalt -->
+        <circle cx="48" cy="51" r="6" fill="#ffd700"/>
+        <circle cx="60" cy="49" r="7" fill="#fff099"/>
+        <circle cx="72" cy="49" r="7" fill="#ffd700"/>
+        <circle cx="84" cy="50" r="6" fill="#e0f2fe"/>
+        <circle cx="96" cy="51" r="6" fill="#ffd700"/>
+
+        <!-- Unterteil der Platin-Schatztruhe -->
+        <rect x="14" y="52" width="116" height="64" rx="7" fill="url(#platinumBody)" stroke="url(#platinumTrim)" stroke-width="3.8"/>
+        <!-- Platin-Bänder & Zierleisten -->
+        <rect x="37" y="52" width="11" height="64" fill="url(#platinumTrim)" stroke="#475569" stroke-width="0.9"/>
+        <rect x="96" y="52" width="11" height="64" fill="url(#platinumTrim)" stroke="#475569" stroke-width="0.9"/>
+        <rect x="14" y="79" width="116" height="7" fill="url(#platinumTrim)" stroke="#475569" stroke-width="0.9"/>
+
+        <!-- Diamanten auf dem gewölbten Deckel -->
+        <!-- Großer Kron-Diamant oben mittig -->
+        <polygon points="72,18 81,27 72,38 63,27" fill="url(#diamondGrad)" stroke="#0f172a" stroke-width="1.3"/>
+        <polygon points="72,18 77,27 72,38 67,27" fill="#ffffff" fill-opacity="0.55"/>
+        <!-- Linker Deckel-Diamant -->
+        <polygon points="42.5,27 48.5,33.5 42.5,41 36.5,33.5" fill="url(#diamondGrad)" stroke="#0f172a" stroke-width="1.1"/>
+        <!-- Rechter Deckel-Diamant -->
+        <polygon points="101.5,27 107.5,33.5 101.5,41 95.5,33.5" fill="url(#diamondGrad)" stroke="#0f172a" stroke-width="1.1"/>
+
+        <!-- Diamanten auf den vorderen Platinbändern -->
+        <polygon points="42.5,61 48.5,67.5 42.5,74 36.5,67.5" fill="url(#diamondGrad)" stroke="#0f172a" stroke-width="1.1"/>
+        <polygon points="101.5,61 107.5,67.5 101.5,74 95.5,67.5" fill="url(#diamondGrad)" stroke="#0f172a" stroke-width="1.1"/>
+        <polygon points="42.5,91 48.5,97.5 42.5,104 36.5,97.5" fill="url(#diamondGrad)" stroke="#0f172a" stroke-width="1.1"/>
+        <polygon points="101.5,91 107.5,97.5 101.5,104 95.5,97.5" fill="url(#diamondGrad)" stroke="#0f172a" stroke-width="1.1"/>
+
+        <!-- Ritterliches Platin-Wappenschloss mit zentralem Herz-Diamanten -->
+        <path d="M58 64 L86 64 L86 88 L72 102 L58 88 Z" fill="url(#platinumTrim)" stroke="#1e293b" stroke-width="2"/>
+        <polygon points="72,70 80,79 72,90 64,79" fill="url(#diamondGrad)" stroke="#0f172a" stroke-width="1.3"/>
+        <polygon points="72,70 76,79 72,90 68,79" fill="#ffffff" fill-opacity="0.6"/>
+
+        <!-- Funkelnde Lichtsterne auf Platin & Diamanten -->
+        <polygon points="72,9 73.5,14 78.5,15.5 73.5,17 72,22 70.5,17 65.5,15.5 70.5,14" fill="#ffffff"/>
+        <polygon points="27,31 28,34 31,35 28,36 27,39 26,36 23,35 26,34" fill="#e0f2fe"/>
+        <polygon points="117,31 118,34 121,35 118,36 117,39 116,36 113,35 116,34" fill="#e0f2fe"/>
     </svg>
     """
 
@@ -1042,8 +1156,10 @@ def render_tower_html(role: dict, dom_state: dict) -> str:
 
     raw = f"""
     <div class="tower-wrapper tower-{role['theme']}">
-        <div class="tower-title">{role['icon']} {role['title']}</div>
-        <div class="tower-sub">{role['subtitle']}</div>
+        <div class="tower-header">
+            <div class="tower-title">{role['icon']} {role['title']}</div>
+            <div class="tower-sub">{role['subtitle']}</div>
+        </div>
         <div class="tower-battlements">{merlons}</div>
         <div class="tower-shaft">
             {''.join(floors_html)}
@@ -1163,11 +1279,11 @@ def main() -> None:
                 <div class="treasury-heading">🛡️ Ritterliche Schatztruhe</div>
                 <div class="coin-grid">
                     <div class="coin-pill-gold">
-                        <div class="coin-val-gold">🪙 {gold_coins}</div>
+                        <div class="coin-val-gold">{render_gold_coin_svg()} <span>{gold_coins}</span></div>
                         <div class="coin-lbl">Goldmünzen</div>
                     </div>
                     <div class="coin-pill-silver">
-                        <div class="coin-val-silver">⚪ {silver_coins}</div>
+                        <div class="coin-val-silver">{render_silver_coin_svg()} <span>{silver_coins}</span></div>
                         <div class="coin-lbl">Silbermünzen</div>
                     </div>
                 </div>

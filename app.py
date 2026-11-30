@@ -304,7 +304,7 @@ def get_configured_password() -> str | None:
 
 
 # ---------------------------------------------------------------------------
-# Herr-der-Ringe CSS Design & Visuelle Komponenten
+# Herr-der-Ringe CSS Design & Visuelle Komponenten (Stein & weißes Ithildin-Licht)
 # ---------------------------------------------------------------------------
 def inject_lotr_css() -> None:
     css = """
@@ -312,21 +312,23 @@ def inject_lotr_css() -> None:
     @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Crimson+Text:ital,wght@0,400;0,600;0,700;1,400&display=swap');
 
     :root {
-        --bg-deep: #0b0908;
-        --bg-panel: #171310;
-        --gold-bright: #f4d06f;
-        --gold-rich: #d4af37;
-        --gold-dim: #7c6225;
-        --text-parchment: #efe6d5;
-        --text-muted: #b6a68e;
+        --stone-deep: #0b0d11;
+        --stone-panel: #151921;
+        --stone-carved: #1d222d;
+        --ithildin-white: #f4f8ff;
+        --ithildin-silver: #cbd8e8;
+        --ithildin-dim: #7b8ba1;
+        --text-stone-light: #eef3f9;
+        --text-stone-muted: #a7b5c6;
     }
 
     .stApp {
         background:
-            radial-gradient(circle at 50% 0%, rgba(255, 115, 0, 0.12) 0%, transparent 45%),
-            radial-gradient(circle at 15% 35%, rgba(212, 175, 55, 0.07) 0%, transparent 40%),
-            linear-gradient(180deg, #0b0907 0%, #14100d 50%, #090706 100%);
-        color: var(--text-parchment);
+            radial-gradient(circle at 50% 0%, rgba(226, 240, 255, 0.13) 0%, transparent 48%),
+            radial-gradient(circle at 18% 35%, rgba(203, 216, 232, 0.07) 0%, transparent 42%),
+            radial-gradient(circle at 82% 65%, rgba(226, 240, 255, 0.06) 0%, transparent 42%),
+            linear-gradient(180deg, #0a0c10 0%, #131720 50%, #090b0f 100%);
+        color: var(--text-stone-light);
         font-family: 'Crimson Text', Georgia, serif;
     }
 
@@ -345,13 +347,15 @@ def inject_lotr_css() -> None:
         letter-spacing: 0.04em;
     }
 
-    /* Kopfbereich & Orange leuchtender Gesamtlevel-Balken */
+    /* Kopfbereich im Stil des Tors von Moria (gemeißelter Stein & weißes Ithildin-Licht) */
     .omni-hero {
-        background: linear-gradient(180deg, rgba(31, 23, 17, 0.96) 0%, rgba(19, 14, 11, 0.98) 100%);
-        border: 2px solid #8c6527;
+        background:
+            radial-gradient(circle at 50% 0%, rgba(235, 245, 255, 0.12) 0%, transparent 65%),
+            linear-gradient(180deg, rgba(31, 36, 46, 0.96) 0%, rgba(17, 20, 27, 0.98) 100%);
+        border: 2px solid rgba(226, 238, 252, 0.68);
         border-radius: 14px;
         padding: 18px 24px 22px 24px;
-        box-shadow: 0 0 28px rgba(255, 115, 0, 0.22), inset 0 0 24px rgba(0, 0, 0, 0.75);
+        box-shadow: 0 0 28px rgba(215, 234, 255, 0.22), inset 0 0 24px rgba(0, 0, 0, 0.8);
         margin-bottom: 22px;
         position: relative;
     }
@@ -365,13 +369,20 @@ def inject_lotr_css() -> None:
         margin-bottom: 12px;
     }
 
+    .omni-brand-group {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+
     .omni-main-title {
         font-family: 'Cinzel', serif;
         font-size: 1.95rem;
         font-weight: 900;
-        background: linear-gradient(180deg, #fff2c2 0%, #f5b942 55%, #c87a19 100%);
+        background: linear-gradient(180deg, #ffffff 0%, #e4eef9 58%, #9fb1c6 100%);
         -webkit-background-clip: text;
         -webkit-text-fill-color: transparent;
+        filter: drop-shadow(0 0 10px rgba(226, 240, 255, 0.45));
         margin: 0;
         line-height: 1.15;
     }
@@ -379,9 +390,10 @@ def inject_lotr_css() -> None:
     .omni-reset-pill {
         font-family: 'Cinzel', serif;
         font-size: 0.82rem;
-        color: #f3cfa4;
-        background: rgba(255, 115, 0, 0.12);
-        border: 1px solid rgba(255, 140, 40, 0.45);
+        color: #edf4fc;
+        background: rgba(226, 240, 255, 0.08);
+        border: 1px solid rgba(226, 240, 255, 0.48);
+        box-shadow: 0 0 12px rgba(226, 240, 255, 0.14);
         padding: 5px 12px;
         border-radius: 999px;
     }
@@ -405,7 +417,7 @@ def inject_lotr_css() -> None:
 
     .overall-xp-info {
         font-size: 1.02rem;
-        color: #f3dec0;
+        color: #d7e2ef;
         font-weight: 600;
     }
 
@@ -442,13 +454,13 @@ def inject_lotr_css() -> None:
         letter-spacing: 0.06em;
     }
 
-    /* Pompöse platinfarbene Schatztruhe mit Diamanten */
+    /* Pompöse platinfarbene Schatztruhe in gemeißelter Steinkammer */
     .treasury-box {
-        background: radial-gradient(circle at 26% 35%, rgba(186, 230, 253, 0.16), rgba(20, 17, 15, 0.98) 72%);
-        border: 2px solid #cbd5e1;
+        background: radial-gradient(circle at 26% 35%, rgba(224, 242, 255, 0.16), rgba(18, 22, 29, 0.98) 72%);
+        border: 2px solid rgba(226, 238, 252, 0.72);
         border-radius: 14px;
         padding: 18px 20px;
-        box-shadow: 0 0 26px rgba(186, 230, 253, 0.22), inset 0 0 22px rgba(0, 0, 0, 0.82);
+        box-shadow: 0 0 28px rgba(215, 234, 255, 0.22), inset 0 0 22px rgba(0, 0, 0, 0.85);
         display: flex;
         align-items: center;
         gap: 20px;
@@ -460,7 +472,7 @@ def inject_lotr_css() -> None:
         display: flex;
         align-items: center;
         justify-content: center;
-        filter: drop-shadow(0 0 16px rgba(186, 230, 253, 0.55));
+        filter: drop-shadow(0 0 16px rgba(215, 238, 255, 0.58));
     }
 
     .treasury-coins {
@@ -471,7 +483,8 @@ def inject_lotr_css() -> None:
         font-family: 'Cinzel', serif;
         font-size: 1.18rem;
         font-weight: 800;
-        color: #f7d97e;
+        color: #f4f8ff;
+        text-shadow: 0 0 10px rgba(226, 240, 255, 0.35);
         margin-bottom: 8px;
         letter-spacing: 0.05em;
     }
@@ -484,21 +497,21 @@ def inject_lotr_css() -> None:
     }
 
     .coin-pill-gold {
-        background: linear-gradient(145deg, rgba(70, 50, 10, 0.9), rgba(32, 22, 5, 0.95));
+        background: linear-gradient(145deg, rgba(46, 40, 24, 0.92), rgba(22, 24, 30, 0.96));
         border: 1.5px solid #ffd700;
         border-radius: 10px;
         padding: 8px 14px;
         min-width: 118px;
-        box-shadow: 0 0 14px rgba(255, 215, 0, 0.25);
+        box-shadow: 0 0 14px rgba(255, 215, 0, 0.24);
     }
 
     .coin-pill-silver {
-        background: linear-gradient(145deg, rgba(52, 56, 64, 0.9), rgba(24, 26, 30, 0.95));
-        border: 1.5px solid #cfd8e3;
+        background: linear-gradient(145deg, rgba(36, 42, 52, 0.92), rgba(20, 24, 31, 0.96));
+        border: 1.5px solid #dbe6f4;
         border-radius: 10px;
         padding: 8px 14px;
         min-width: 118px;
-        box-shadow: 0 0 12px rgba(207, 216, 227, 0.2);
+        box-shadow: 0 0 14px rgba(219, 230, 244, 0.22);
     }
 
     .coin-val-gold {
@@ -518,8 +531,8 @@ def inject_lotr_css() -> None:
         font-family: 'Cinzel', serif;
         font-size: 1.5rem;
         font-weight: 900;
-        color: #e6eef8;
-        text-shadow: 0 0 10px rgba(226, 232, 240, 0.35);
+        color: #f0f6fc;
+        text-shadow: 0 0 10px rgba(240, 246, 252, 0.4);
         display: flex;
         align-items: center;
         gap: 8px;
@@ -529,61 +542,62 @@ def inject_lotr_css() -> None:
 
     .coin-lbl {
         font-size: 0.85rem;
-        color: #cbbba0;
+        color: #b4c2d3;
         text-transform: uppercase;
         letter-spacing: 0.06em;
     }
 
-    /* Händler-Karten */
+    /* Händler-Karten aus gemeißeltem Stein & Sternenlicht */
     .shop-header {
         font-family: 'Cinzel', serif;
         font-size: 1.08rem;
         font-weight: 800;
-        color: #f4d06f;
+        color: #f2f7ff;
+        text-shadow: 0 0 10px rgba(226, 240, 255, 0.3);
         margin-bottom: 8px;
         letter-spacing: 0.04em;
     }
 
     .reward-card {
-        background: linear-gradient(180deg, rgba(30, 24, 18, 0.95), rgba(17, 13, 10, 0.98));
-        border: 1px solid #7d6029;
+        background: linear-gradient(180deg, rgba(29, 34, 43, 0.96), rgba(17, 20, 27, 0.98));
+        border: 1px solid rgba(210, 226, 245, 0.45);
         border-radius: 10px;
         padding: 10px 12px 6px 12px;
         text-align: center;
         margin-bottom: 6px;
-        box-shadow: inset 0 0 12px rgba(0, 0, 0, 0.65);
+        box-shadow: inset 0 0 14px rgba(0, 0, 0, 0.72), 0 0 12px rgba(215, 234, 255, 0.08);
     }
 
     .reward-title {
         font-family: 'Cinzel', serif;
         font-weight: 700;
         font-size: 0.95rem;
-        color: #f8e7c1;
+        color: #f5f9ff;
         margin-top: 2px;
     }
 
     .reward-cost {
         font-size: 0.88rem;
-        color: #e8be5b;
+        color: #cfe0f5;
         font-weight: 600;
         margin-bottom: 4px;
     }
 
-    /* Sektions-Trenner */
+    /* Sektions-Trenner im Ithildin-Licht */
     .section-banner {
         font-family: 'Cinzel', serif;
         font-size: 1.35rem;
         font-weight: 800;
         text-align: center;
-        color: #f2cf75;
+        color: #f5f9ff;
         margin: 26px 0 14px 0;
         padding-bottom: 8px;
-        border-bottom: 1px solid rgba(212, 175, 55, 0.35);
+        border-bottom: 1px solid rgba(226, 240, 255, 0.42);
         letter-spacing: 0.08em;
-        text-shadow: 0 2px 10px rgba(0, 0, 0, 0.9);
+        text-shadow: 0 0 14px rgba(220, 238, 255, 0.45), 0 2px 10px rgba(0, 0, 0, 0.95);
     }
 
-    /* Rollen-Kopfzeilen */
+    /* Rollen-Kopfzeilen aus behauenem Stein mit dezentem Pfad-Akzent */
     .role-card-head {
         border-radius: 11px;
         padding: 12px 16px;
@@ -591,52 +605,45 @@ def inject_lotr_css() -> None:
         display: flex;
         justify-content: space-between;
         align-items: center;
+        background: linear-gradient(90deg, #1b2029 0%, #262d3a 100%);
+        color: #f3f7fc !important;
     }
 
     .role-head-fire {
-        background: linear-gradient(90deg, #24110e 0%, #3d1810 100%);
-        border: 1.5px solid #e25822;
-        box-shadow: 0 0 14px rgba(226, 88, 34, 0.28);
+        border: 1.5px solid rgba(255, 138, 92, 0.68);
+        box-shadow: 0 0 14px rgba(255, 110, 64, 0.18), inset 0 0 12px rgba(0, 0, 0, 0.5);
     }
 
     .role-head-gold {
-        background: linear-gradient(90deg, #2b2108 0%, #4a370d 100%);
-        border: 1.5px solid #ffd700;
-        box-shadow: 0 0 14px rgba(255, 215, 0, 0.25);
+        border: 1.5px solid rgba(255, 224, 102, 0.68);
+        box-shadow: 0 0 14px rgba(255, 215, 0, 0.16), inset 0 0 12px rgba(0, 0, 0, 0.5);
     }
 
     .role-head-ivory {
-        background: linear-gradient(90deg, #dad0bc 0%, #f3ebd9 100%);
-        border: 1.5px solid #fffdf7;
-        box-shadow: 0 0 14px rgba(255, 248, 225, 0.28);
-        color: #241c12 !important;
+        border: 1.5px solid rgba(248, 251, 255, 0.82);
+        box-shadow: 0 0 16px rgba(235, 245, 255, 0.25), inset 0 0 12px rgba(0, 0, 0, 0.5);
     }
 
     .role-head-bronze {
-        background: linear-gradient(90deg, #29180e 0%, #4a2a18 100%);
-        border: 1.5px solid #cd7f32;
-        box-shadow: 0 0 14px rgba(205, 127, 50, 0.28);
+        border: 1.5px solid rgba(224, 154, 92, 0.68);
+        box-shadow: 0 0 14px rgba(205, 127, 50, 0.18), inset 0 0 12px rgba(0, 0, 0, 0.5);
     }
 
     .role-head-title {
         font-family: 'Cinzel', serif;
         font-size: 1.08rem;
         font-weight: 800;
-    }
-
-    .role-head-ivory .role-head-title,
-    .role-head-ivory .role-head-lvl {
-        color: #23190f !important;
+        color: #f6faff !important;
     }
 
     .role-head-lvl {
         font-family: 'Cinzel', serif;
         font-size: 0.86rem;
         font-weight: 700;
-        opacity: 0.92;
+        color: #d6e3f2 !important;
     }
 
-    /* Streamlit Buttons als Fantasy-Schaltflächen */
+    /* Streamlit Buttons als gemeißelte Stein-Tafeln mit weißem Ithildin-Leuchten */
     div[data-testid="stButton"], div.stButton,
     div[data-testid="stDownloadButton"], div.stDownloadButton {
         width: 100% !important;
@@ -646,9 +653,9 @@ def inject_lotr_css() -> None:
     div.stButton > button,
     div[data-testid="stDownloadButton"] > button {
         width: 100% !important;
-        background: linear-gradient(180deg, #241d17 0%, #16110d 100%) !important;
-        color: #f3e7d0 !important;
-        border: 1px solid #785e32 !important;
+        background: linear-gradient(180deg, #222733 0%, #151921 100%) !important;
+        color: #edf3fa !important;
+        border: 1px solid rgba(196, 213, 232, 0.36) !important;
         border-radius: 8px !important;
         padding: 0.5rem 0.9rem !important;
         font-family: 'Crimson Text', Georgia, serif !important;
@@ -657,36 +664,38 @@ def inject_lotr_css() -> None:
         justify-content: flex-start !important;
         text-align: left !important;
         transition: all 0.18s ease !important;
-        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.65) !important;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.06) !important;
     }
 
-    /* Goldene Händler- & Haupt-Buttons (type="primary") */
+    /* Weiß leuchtende Stein-Buttons für Belohnungen & das Tor von Moria (type="primary") */
     div[data-testid="stButton"] > button[kind="primary"],
     div.stButton > button[kind="primary"] {
-        background: linear-gradient(180deg, #5e440e 0%, #2e2005 100%) !important;
-        border: 1.5px solid #e6be4c !important;
-        color: #fff3c4 !important;
+        background: linear-gradient(180deg, #323b4b 0%, #1d232e 100%) !important;
+        border: 1.5px solid #e6f0fa !important;
+        color: #ffffff !important;
         font-family: 'Cinzel', Georgia, serif !important;
         font-size: 0.88rem !important;
         font-weight: 700 !important;
         justify-content: center !important;
         text-align: center !important;
+        box-shadow: 0 0 14px rgba(226, 240, 255, 0.25) !important;
     }
 
     div[data-testid="stButton"] > button:hover:not(:disabled),
     div.stButton > button:hover:not(:disabled),
     div[data-testid="stDownloadButton"] > button:hover:not(:disabled) {
-        border-color: #f4d06f !important;
-        color: #fff6db !important;
-        box-shadow: 0 0 14px rgba(244, 208, 111, 0.42) !important;
+        border-color: #ffffff !important;
+        color: #ffffff !important;
+        background: linear-gradient(180deg, #2b3240 0%, #1a1f29 100%) !important;
+        box-shadow: 0 0 16px rgba(226, 242, 255, 0.48) !important;
         transform: translateY(-1px);
     }
 
     div[data-testid="stButton"] > button:disabled,
     div.stButton > button:disabled {
-        background: linear-gradient(180deg, #151a14 0%, #0f120e 100%) !important;
-        color: #8fa387 !important;
-        border-color: #354632 !important;
+        background: linear-gradient(180deg, #161b22 0%, #10141a 100%) !important;
+        color: #8899ad !important;
+        border-color: rgba(148, 168, 190, 0.24) !important;
         opacity: 0.82 !important;
     }
 
@@ -696,8 +705,8 @@ def inject_lotr_css() -> None:
     .tower-wrapper {
         border-radius: 14px;
         padding: 14px 12px 16px 12px;
-        background: rgba(16, 13, 10, 0.92);
-        border: 1px solid #4a3b24;
+        background: rgba(16, 20, 27, 0.94);
+        border: 1px solid rgba(196, 213, 232, 0.35);
         display: flex;
         flex-direction: column;
         align-items: center;
@@ -728,7 +737,7 @@ def inject_lotr_css() -> None:
 
     .tower-sub {
         font-size: 0.84rem;
-        color: #bfb099;
+        color: #aebdce;
         text-align: center;
         line-height: 1.25;
     }
@@ -983,6 +992,29 @@ def inject_lotr_css() -> None:
     st.markdown(clean_html(css), unsafe_allow_html=True)
 
 
+def render_moria_gate_emblem_svg(size: int = 44) -> str:
+    """Kleines graviertes Emblem im Stil des Tors von Moria (Stein & weißes Ithildin-Licht)."""
+    return f"""
+    <svg width="{size}" height="{size}" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+            <linearGradient id="moriaStone" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#2a313d"/>
+                <stop offset="100%" stop-color="#141820"/>
+            </linearGradient>
+        </defs>
+        <!-- Steinbogen des Tors von Moria -->
+        <path d="M10 58 L10 30 A22 22 0 0 1 54 30 L54 58 Z" fill="url(#moriaStone)" stroke="#eef6ff" stroke-width="2.4"/>
+        <path d="M15 58 L15 30 A17 17 0 0 1 49 30 L49 58" fill="none" stroke="#cbe0f5" stroke-width="1" stroke-dasharray="3 2"/>
+        <!-- Stern von Fëanor im weißen Ithildin-Licht -->
+        <polygon points="32,15 34.2,22.2 41.5,20 36.8,26 43,29 36.8,32 41.5,38 34.2,35.8 32,43 29.8,35.8 22.5,38 27.2,32 21,29 27.2,26 22.5,20 29.8,22.2" fill="#ffffff"/>
+        <!-- Zwei Bäume / Säulen am Tor -->
+        <line x1="22" y1="42" x2="22" y2="57" stroke="#e2eefb" stroke-width="1.6"/>
+        <line x1="42" y1="42" x2="42" y2="57" stroke="#e2eefb" stroke-width="1.6"/>
+        <line x1="32" y1="44" x2="32" y2="58" stroke="#9fb3c8" stroke-width="1.2"/>
+    </svg>
+    """
+
+
 def render_gold_coin_svg() -> str:
     """Leuchtend goldene Münze als scharfes Vektor-Icon."""
     return """
@@ -1187,10 +1219,11 @@ def enforce_password_if_configured() -> None:
 
     st.markdown(
         clean_html(
-            """
+            f"""
             <div class="omni-hero" style="max-width: 520px; margin: 70px auto 20px auto; text-align: center;">
-                <div class="omni-main-title">🚪 Tor von Moria</div>
-                <p style="color: #d8c7a8; font-size: 1.08rem; margin-top: 8px;">
+                <div style="margin-bottom: 8px;">{render_moria_gate_emblem_svg(68)}</div>
+                <div class="omni-main-title">Tor von Moria</div>
+                <p style="color: #d8e4f2; font-size: 1.08rem; margin-top: 8px;">
                     <em>„Sprich, Freund, und tritt ein.“</em>
                 </p>
             </div>
@@ -1243,7 +1276,10 @@ def main() -> None:
     hero_html = f"""
     <div class="omni-hero">
         <div class="omni-title-row">
-            <h1 class="omni-main-title">💍 OMNIGAME</h1>
+            <div class="omni-brand-group">
+                {render_moria_gate_emblem_svg(44)}
+                <h1 class="omni-main-title">OMNIGAME</h1>
+            </div>
             <div class="omni-reset-pill">⏳ Tages-Reset (00:00 Uhr) in {reset_countdown}</div>
         </div>
         <div class="overall-meta-row">
@@ -1287,7 +1323,7 @@ def main() -> None:
                         <div class="coin-lbl">Silbermünzen</div>
                     </div>
                 </div>
-                <div style="font-size: 0.9rem; color: #c4b49a;">
+                <div style="font-size: 0.9rem; color: #b6c5d6;">
                     Gesamtvermögen im Gegenwert von <strong>{silver_total} Silber</strong> (10 Silber = 1 Gold)
                 </div>
             </div>

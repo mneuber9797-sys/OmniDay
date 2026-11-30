@@ -1,0 +1,1992 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OmniGame — Die Chronik der Vier Türme</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Cinzel Decorative, Cinzel & Crimson Pro für edle Mittelerde-Typografie -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cinzel:wght@500;600;700;800&family=Crimson+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ==========================================================================
+       OMNIGAME — MITTELERDE FANTASY DESIGN SYSTEM
+       ========================================================================== */
+    :root {
+      --bg-deep: #090807;
+      --bg-stone: #141210;
+      --bg-parchment-dark: #1c1814;
+      --gold-royal: #d4af37;
+      --gold-bright: #fde047;
+      --fire-orange: #ff6a00;
+      --fire-core: #ffae00;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background-color: var(--bg-deep);
+      background-image:
+        radial-gradient(ellipse at 50% 0%, rgba(255, 115, 0, 0.12) 0%, transparent 55%),
+        radial-gradient(ellipse at 15% 40%, rgba(212, 175, 55, 0.06) 0%, transparent 50%),
+        radial-gradient(ellipse at 85% 75%, rgba(205, 127, 50, 0.07) 0%, transparent 50%),
+        repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.01) 0px, rgba(255, 255, 255, 0.01) 2px, transparent 2px, transparent 8px);
+      color: #ede4d3;
+      font-family: 'Crimson Pro', Georgia, serif;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    .font-cinzel {
+      font-family: 'Cinzel', serif;
+    }
+
+    .font-cinzel-deco {
+      font-family: 'Cinzel Decorative', 'Cinzel', serif;
+    }
+
+    /* Hintergrund-Partikel-Canvas */
+    #ember-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Kunstvoller Herr-der-Ringe Rahmen */
+    .lotr-panel {
+      background: linear-gradient(180deg, rgba(29, 25, 21, 0.94) 0%, rgba(17, 15, 12, 0.97) 100%);
+      border: 1px solid rgba(212, 175, 55, 0.32);
+      box-shadow:
+        0 12px 35px rgba(0, 0, 0, 0.75),
+        inset 0 1px 0 rgba(255, 232, 170, 0.14),
+        inset 0 0 28px rgba(0, 0, 0, 0.65);
+      position: relative;
+    }
+
+    .lotr-panel::before {
+      content: '';
+      position: absolute;
+      inset: 3px;
+      border: 1px solid rgba(212, 175, 55, 0.12);
+      border-radius: inherit;
+      pointer-events: none;
+    }
+
+    /* ==========================================================================
+       1. ORANGE LEUCHTENDER GESAMTLEVEL-BALKEN (SCHICKSALSBERG-FEUER)
+       ========================================================================== */
+    .overall-bar-track {
+      background: linear-gradient(180deg, #0d0906 0%, #1c120a 50%, #0f0a06 100%);
+      border: 2px solid #b45309;
+      box-shadow:
+        0 0 22px rgba(255, 106, 0, 0.35),
+        inset 0 3px 10px rgba(0, 0, 0, 0.9);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .overall-bar-fill {
+      background: linear-gradient(90deg,
+        #c2410c 0%,
+        #ea580c 25%,
+        #ff6a00 55%,
+        #ff9e00 82%,
+        #fde047 100%);
+      box-shadow:
+        0 0 20px #ff6a00,
+        0 0 40px rgba(255, 106, 0, 0.8),
+        inset 0 2px 5px rgba(255, 255, 255, 0.55);
+      transition: width 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      position: relative;
+    }
+
+    .overall-bar-fill::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        110deg,
+        transparent 20%,
+        rgba(255, 255, 255, 0.4) 48%,
+        transparent 76%
+      );
+      background-size: 200% 100%;
+      animation: fireShimmer 2.8s infinite linear;
+    }
+
+    @keyframes fireShimmer {
+      0% { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    }
+
+    .overall-glow-frame {
+      border: 1px solid rgba(255, 123, 0, 0.55);
+      box-shadow:
+        0 0 35px rgba(255, 102, 0, 0.22),
+        inset 0 0 30px rgba(255, 94, 0, 0.08);
+    }
+
+    /* ==========================================================================
+       2. SCHATZTRUHE & HÄNDLER ANIMATIONEN
+       ========================================================================== */
+    @keyframes chestIdleGlow {
+      0%, 100% { filter: drop-shadow(0 0 12px rgba(245, 158, 11, 0.35)); }
+      50% { filter: drop-shadow(0 0 24px rgba(251, 191, 36, 0.65)); }
+    }
+
+    .chest-svg-wrap {
+      animation: chestIdleGlow 3.5s ease-in-out infinite;
+      transition: transform 0.3s ease;
+    }
+
+    .chest-svg-wrap:hover {
+      transform: scale(1.03);
+    }
+
+    @keyframes chestGainBounce {
+      0% { transform: scale(1) rotate(0deg); }
+      25% { transform: scale(1.1) rotate(-2deg); filter: drop-shadow(0 0 32px rgba(253, 224, 71, 0.95)); }
+      55% { transform: scale(1.07) rotate(2deg); }
+      100% { transform: scale(1) rotate(0deg); }
+    }
+
+    @keyframes chestSpendShake {
+      0% { transform: scale(1); }
+      20% { transform: scale(0.95) translateY(3px); filter: drop-shadow(0 0 35px rgba(251, 146, 60, 0.95)); }
+      50% { transform: scale(1.06) translateY(-3px); }
+      100% { transform: scale(1); }
+    }
+
+    .chest-animate-gain {
+      animation: chestGainBounce 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .chest-animate-spend {
+      animation: chestSpendShake 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* ==========================================================================
+       3. ROLLEN-KARTEN & AUFGABEN-BUTTONS
+       ========================================================================== */
+    .role-card-merchant {
+      background: linear-gradient(180deg, rgba(28, 17, 17, 0.96) 0%, rgba(14, 10, 11, 0.98) 100%);
+      border: 1px solid rgba(239, 68, 68, 0.42);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8), inset 0 0 25px rgba(220, 38, 38, 0.08);
+    }
+
+    .role-card-knight {
+      background: linear-gradient(180deg, rgba(34, 27, 14, 0.96) 0%, rgba(17, 14, 9, 0.98) 100%);
+      border: 1px solid rgba(250, 204, 21, 0.45);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8), inset 0 0 25px rgba(234, 179, 8, 0.09);
+    }
+
+    .role-card-scholar {
+      background: linear-gradient(180deg, rgba(33, 32, 29, 0.96) 0%, rgba(18, 18, 17, 0.98) 100%);
+      border: 1px solid rgba(245, 240, 225, 0.42);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8), inset 0 0 25px rgba(254, 249, 235, 0.07);
+    }
+
+    .role-card-alchemist {
+      background: linear-gradient(180deg, rgba(33, 22, 15, 0.96) 0%, rgba(17, 12, 9, 0.98) 100%);
+      border: 1px solid rgba(217, 119, 6, 0.48);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8), inset 0 0 25px rgba(180, 83, 9, 0.1);
+    }
+
+    .task-item {
+      transition: all 0.22s ease;
+    }
+
+    .task-item:not(.task-locked):hover {
+      transform: translateY(-2px);
+    }
+
+    .task-item:not(.task-locked):active {
+      transform: translateY(0px) scale(0.99);
+    }
+
+    /* ==========================================================================
+       4. DIE 4 TÜRME — ARCHITEKTUR & LEUCHT-FORTSCHRITT
+       ========================================================================== */
+    .tower-viewport {
+      position: relative;
+      padding: 18px 14px 12px 14px;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    /* Atmosphärische Himmel-Hintergründe je Turm */
+    .sky-merchant {
+      background:
+        radial-gradient(circle at 50% 18%, rgba(255, 69, 0, 0.18), transparent 60%),
+        linear-gradient(180deg, #120808 0%, #1d0d0b 65%, #0e0808 100%);
+      border: 1px solid rgba(239, 68, 68, 0.25);
+    }
+
+    .sky-knight {
+      background:
+        radial-gradient(circle at 50% 15%, rgba(253, 224, 71, 0.18), transparent 60%),
+        linear-gradient(180deg, #161208 0%, #231c0b 65%, #110e07 100%);
+      border: 1px solid rgba(250, 204, 21, 0.25);
+    }
+
+    .sky-scholar {
+      background:
+        radial-gradient(circle at 50% 15%, rgba(255, 251, 235, 0.16), transparent 60%),
+        linear-gradient(180deg, #131519 0%, #1d1f24 65%, #101114 100%);
+      border: 1px solid rgba(245, 240, 225, 0.24);
+    }
+
+    .sky-alchemist {
+      background:
+        radial-gradient(circle at 50% 18%, rgba(217, 119, 6, 0.2), transparent 60%),
+        linear-gradient(180deg, #150e09 0%, #23170e 65%, #100b07 100%);
+      border: 1px solid rgba(217, 119, 6, 0.26);
+    }
+
+    /* Einzelne Turm-Etagen */
+    .tower-floor {
+      position: relative;
+      width: 78%;
+      height: 17px;
+      margin: 1px auto;
+      border-radius: 2px;
+      transition: all 0.45s ease;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 7px;
+      overflow: hidden;
+      z-index: 2;
+    }
+
+    /* Alle 5 Level: Auffällige Prunk-Etage mit Zinnen & Überhang */
+    .tower-floor-milestone {
+      width: 92%;
+      height: 27px;
+      margin: 3px auto;
+      border-radius: 4px;
+      z-index: 3;
+    }
+
+    /* Zinnen-Muster oben auf jeder 5. Etage */
+    .tower-floor-milestone::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background-image: repeating-linear-gradient(
+        90deg,
+        rgba(255, 255, 255, 0.22) 0px,
+        rgba(255, 255, 255, 0.22) 7px,
+        transparent 7px,
+        transparent 13px
+      );
+      pointer-events: none;
+      z-index: 4;
+    }
+
+    /* --- TURM 1: OBSIDIAN & FEUER (Drachenzähmender Kaufmann) --- */
+    .floor-merchant-unlit {
+      background: linear-gradient(90deg, #141013 0%, #211a1e 50%, #130f12 100%);
+      border: 1px solid rgba(120, 53, 53, 0.35);
+    }
+    .floor-merchant-milestone-unlit {
+      background: linear-gradient(90deg, #1b1113 0%, #2c191c 50%, #1b1113 100%);
+      border: 1px solid rgba(185, 60, 45, 0.55);
+    }
+    .floor-merchant-lit {
+      background: linear-gradient(90deg, #450a0a 0%, #991b1b 30%, #ea580c 70%, #7f1d1d 100%);
+      border: 1px solid #ff7b00;
+      box-shadow: 0 0 12px rgba(255, 85, 0, 0.72), inset 0 0 8px rgba(255, 196, 0, 0.45);
+    }
+    .floor-merchant-milestone-lit {
+      background: linear-gradient(90deg, #7f1d1d 0%, #dc2626 25%, #ff6a00 50%, #dc2626 75%, #7f1d1d 100%);
+      border: 1.5px solid #fde047;
+      box-shadow: 0 0 20px rgba(255, 90, 0, 0.95), 0 0 34px rgba(220, 38, 38, 0.65), inset 0 0 12px rgba(254, 240, 138, 0.65);
+    }
+
+    /* --- TURM 2: KÖNIGLICHES GOLD (Goldener Ritter) --- */
+    .floor-knight-unlit {
+      background: linear-gradient(90deg, #1f1a10 0%, #2e2617 50%, #1d180f 100%);
+      border: 1px solid rgba(161, 130, 56, 0.35);
+    }
+    .floor-knight-milestone-unlit {
+      background: linear-gradient(90deg, #2b2312 0%, #3d3118 50%, #2b2312 100%);
+      border: 1px solid rgba(212, 175, 55, 0.55);
+    }
+    .floor-knight-lit {
+      background: linear-gradient(90deg, #92400e 0%, #d97706 25%, #facc15 55%, #b45309 100%);
+      border: 1px solid #fef08a;
+      box-shadow: 0 0 12px rgba(250, 204, 21, 0.7), inset 0 0 8px rgba(255, 255, 255, 0.45);
+    }
+    .floor-knight-milestone-lit {
+      background: linear-gradient(90deg, #b45309 0%, #f59e0b 22%, #fef08a 50%, #f59e0b 78%, #b45309 100%);
+      border: 1.5px solid #ffffff;
+      box-shadow: 0 0 20px rgba(250, 204, 21, 0.95), 0 0 34px rgba(245, 158, 11, 0.65), inset 0 0 12px rgba(255, 255, 255, 0.8);
+    }
+
+    /* --- TURM 3: ELFENBEIN & STERNENLICHT (Redegewandter Gelehrter) --- */
+    .floor-scholar-unlit {
+      background: linear-gradient(90deg, #201f1d 0%, #2f2d29 50%, #1f1e1c 100%);
+      border: 1px solid rgba(180, 173, 156, 0.32);
+    }
+    .floor-scholar-milestone-unlit {
+      background: linear-gradient(90deg, #2b2925 0%, #3d3a34 50%, #2b2925 100%);
+      border: 1px solid rgba(226, 218, 198, 0.52);
+    }
+    .floor-scholar-lit {
+      background: linear-gradient(90deg, #cfc4ab 0%, #f5efe0 35%, #ffffff 55%, #ded4be 100%);
+      border: 1px solid #ffffff;
+      box-shadow: 0 0 12px rgba(254, 249, 231, 0.72), 0 0 20px rgba(219, 234, 254, 0.35), inset 0 0 6px rgba(255, 255, 255, 0.9);
+    }
+    .floor-scholar-milestone-lit {
+      background: linear-gradient(90deg, #e2d8c0 0%, #fffbeb 28%, #ffffff 50%, #f8fafc 72%, #e2d8c0 100%);
+      border: 1.5px solid #ffffff;
+      box-shadow: 0 0 22px rgba(255, 253, 240, 0.95), 0 0 36px rgba(224, 242, 254, 0.65), inset 0 0 12px #ffffff;
+    }
+
+    /* --- TURM 4: GESCHMIEDETE BRONZE (Bronzener Alchemist) --- */
+    .floor-alchemist-unlit {
+      background: linear-gradient(90deg, #1f1610 0%, #2e2017 50%, #1d140f 100%);
+      border: 1px solid rgba(168, 102, 52, 0.36);
+    }
+    .floor-alchemist-milestone-unlit {
+      background: linear-gradient(90deg, #2b1d14 0%, #3f2a1d 50%, #2b1d14 100%);
+      border: 1px solid rgba(205, 127, 50, 0.56);
+    }
+    .floor-alchemist-lit {
+      background: linear-gradient(90deg, #6c3410 0%, #b45309 30%, #e08e45 58%, #7c3aed00 100%),
+                  linear-gradient(90deg, #78350f 0%, #cd7f32 50%, #7c2d12 100%);
+      border: 1px solid #fdba74;
+      box-shadow: 0 0 12px rgba(217, 119, 6, 0.72), inset 0 0 8px rgba(254, 215, 170, 0.45);
+    }
+    .floor-alchemist-milestone-lit {
+      background: linear-gradient(90deg, #7c2d12 0%, #cd7f32 25%, #fbbf24 50%, #cd7f32 75%, #7c2d12 100%);
+      border: 1.5px solid #fed7aa;
+      box-shadow: 0 0 20px rgba(217, 119, 6, 0.95), 0 0 34px rgba(234, 88, 12, 0.6), inset 0 0 12px rgba(255, 237, 213, 0.75);
+    }
+
+    /* Aktive Etage im Aufbau (Pulsierender Rahmen + Dynamische Füllung) */
+    @keyframes activeFloorPulse {
+      0%, 100% { filter: brightness(1); }
+      50% { filter: brightness(1.25); }
+    }
+
+    .floor-active-current {
+      animation: activeFloorPulse 2.2s infinite ease-in-out;
+    }
+
+    .floor-partial-fill {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      transition: width 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 1;
+    }
+
+    /* Schwebende +XP / +Silber Partikel bei Klick */
+    @keyframes floatUpXP {
+      0% {
+        opacity: 0;
+        transform: translate(-50%, 6px) scale(0.85);
+      }
+      18% {
+        opacity: 1;
+        transform: translate(-50%, -8px) scale(1.06);
+      }
+      100% {
+        opacity: 0;
+        transform: translate(-50%, -58px) scale(0.96);
+      }
+    }
+
+    .floating-xp-badge {
+      position: fixed;
+      pointer-events: none;
+      z-index: 100;
+      animation: floatUpXP 1.25s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.95);
+    }
+
+    /* Toast-Animationen */
+    @keyframes toastSlideIn {
+      0% { opacity: 0; transform: translateY(-16px) scale(0.95); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .lotr-toast {
+      animation: toastSlideIn 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Dezente Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0d0b09;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #3d3222;
+      border-radius: 4px;
+      border: 1px solid rgba(212, 175, 55, 0.3);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-amber-700 selection:text-amber-100">
+
+  <!-- Atmosphärisches Funken- & Sternenstaub-Canvas -->
+  <canvas id="ember-canvas"></canvas>
+
+  <!-- Container für Mittelerde-Benachrichtigungen (Level-Ups, Boni, Käufe) -->
+  <div id="toast-container" class="fixed top-4 right-4 left-4 sm:left-auto sm:w-96 z-50 flex flex-col gap-2.5 pointer-events-none"></div>
+
+  <!-- Hauptcontainer der Single-Page-Anwendung -->
+  <div class="relative z-10 max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-5 sm:py-8 space-y-7">
+
+    <!-- ========================================================================
+         SEKTION 1: KOPFBEREICH & ORANGE LEUCHTENDER GESAMTLEVEL-FORTSCHRITT
+         ======================================================================== -->
+    <header class="lotr-panel overall-glow-frame rounded-2xl p-4 sm:p-6 lg:p-7">
+      <!-- Obere Leiste: Datum, Titel & Mitternachts-Countdown -->
+      <div class="flex flex-col lg:flex-row items-center justify-between gap-4 pb-5 border-b border-amber-500/20">
+        <!-- Aktuelles Datum & Runen-Zierde -->
+        <div class="flex items-center gap-3 text-amber-200/80 text-sm sm:text-base order-2 lg:order-1">
+          <span class="text-amber-500/80 select-none">✦</span>
+          <div>
+            <div class="text-xs uppercase tracking-widest text-amber-500/75 font-cinzel">Zeitalter des Alltags</div>
+            <div id="current-date-display" class="font-medium text-amber-100">Lade Datum…</div>
+          </div>
+        </div>
+
+        <!-- Epischer Haupttitel -->
+        <div class="text-center order-1 lg:order-2">
+          <div class="flex items-center justify-center gap-2 sm:gap-3">
+            <span class="text-orange-400/80 text-lg sm:text-xl select-none">ᛟ</span>
+            <h1 class="font-cinzel-deco text-3xl sm:text-4xl md:text-5xl font-black tracking-wider bg-gradient-to-b from-amber-100 via-amber-300 to-orange-500 bg-clip-text text-transparent drop-shadow-[0_2px_12px_rgba(255,115,0,0.45)]">
+              OmniGame
+            </h1>
+            <span class="text-orange-400/80 text-lg sm:text-xl select-none">ᛟ</span>
+          </div>
+          <p class="font-cinzel text-xs sm:text-sm tracking-[0.22em] uppercase text-amber-300/75 mt-1">
+            Die Chronik der Vier Türme • Schmiede deinen Tag
+          </p>
+        </div>
+
+        <!-- Mitternachts-Reset Countdown & Sound-Schalter -->
+        <div class="flex items-center gap-3 order-3">
+          <div class="bg-black/45 border border-amber-500/25 rounded-xl px-3.5 py-2 text-right">
+            <div class="text-[11px] uppercase tracking-wider text-amber-400/75 font-cinzel">Tages-Reset (00:00 Uhr)</div>
+            <div class="flex items-center justify-end gap-1.5 text-amber-100 font-semibold tabular-nums text-sm sm:text-base">
+              <svg class="w-4 h-4 text-orange-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="9"></circle>
+                <path d="M12 7v5l3 2"></path>
+              </svg>
+              <span id="midnight-countdown">--:--:--</span>
+            </div>
+          </div>
+
+          <button
+            id="sound-toggle-btn"
+            type="button"
+            title="Klänge aus Mittelerde ein-/ausschalten"
+            class="p-2.5 rounded-xl bg-black/45 border border-amber-500/30 hover:border-amber-400 text-amber-300 hover:text-amber-100 transition"
+          >
+            <svg id="sound-icon-on" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+              <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+              <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+            </svg>
+            <svg id="sound-icon-off" class="w-5 h-5 hidden text-stone-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+              <line x1="23" y1="9" x2="17" y2="15"></line>
+              <line x1="17" y1="9" x2="23" y2="15"></line>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- PROMINENTER ORANGE LEUCHTENDER GESAMTLEVEL-BALKEN -->
+      <div class="mt-5">
+        <div class="flex flex-wrap items-end justify-between gap-2 mb-2.5">
+          <div class="flex items-center gap-3">
+            <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-orange-500 via-amber-600 to-red-800 p-[2px] shadow-[0_0_20px_rgba(255,106,0,0.65)]">
+              <div class="w-full h-full bg-stone-950 rounded-[10px] flex items-center justify-center font-cinzel font-bold text-lg text-orange-300" id="overall-level-badge">
+                0
+              </div>
+            </div>
+            <div>
+              <div class="font-cinzel text-lg sm:text-xl font-bold tracking-wide text-orange-200 drop-shadow-[0_0_10px_rgba(255,115,0,0.5)]">
+                Gesamtlevel <span id="overall-level-text" class="text-orange-400">0</span>
+              </div>
+              <div class="text-xs sm:text-sm text-amber-200/75">
+                Alle 5 Gesamtlevel: <span class="text-amber-300 font-semibold">+5 Gold Bonus</span> • Nächster Bonus auf Level <span id="next-overall-bonus-level" class="text-orange-300 font-semibold">5</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="text-right">
+            <span id="overall-xp-text" class="font-cinzel font-bold text-base sm:text-lg text-orange-300 tabular-nums drop-shadow-[0_0_8px_rgba(255,115,0,0.6)]">
+              0 / 100 XP
+            </span>
+            <div class="text-xs text-stone-400 tabular-nums">
+              Gesamt erkämpft: <span id="overall-total-xp">0</span> XP
+            </div>
+          </div>
+        </div>
+
+        <!-- Leuchtender Fortschrittsbalken -->
+        <div class="overall-bar-track h-7 sm:h-8 rounded-xl p-1">
+          <div id="overall-bar-fill" class="overall-bar-fill h-full rounded-lg" style="width: 0%;"></div>
+          <!-- Dezente 25%-Markierungen -->
+          <div class="absolute inset-0 flex justify-evenly pointer-events-none">
+            <div class="w-px h-full bg-orange-200/15"></div>
+            <div class="w-px h-full bg-orange-200/15"></div>
+            <div class="w-px h-full bg-orange-200/15"></div>
+          </div>
+          <div id="overall-percent-label" class="absolute inset-0 flex items-center justify-center font-cinzel text-xs sm:text-sm font-bold tracking-widest text-white drop-shadow-[0_1px_4px_rgba(0,0,0,0.95)] pointer-events-none">
+            0%
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- ========================================================================
+         SEKTION 2: POMPÖSE RITTERLICHE SCHATZTRUHE & BELOHNUNGS-HÄNDLER
+         ======================================================================== -->
+    <section aria-labelledby="treasury-heading" class="lotr-panel rounded-2xl p-4 sm:p-6">
+      <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-5 border-b border-amber-500/20">
+        <div>
+          <h2 id="treasury-heading" class="font-cinzel text-xl sm:text-2xl font-bold text-amber-200 flex items-center gap-2.5">
+            <span class="text-amber-400">⚜</span>
+            Königliche Schatzkammer &amp; Belohnungs-Händler
+          </h2>
+          <p class="text-sm text-amber-100/70">
+            1 verdienter XP = <span class="text-slate-200 font-semibold">1 Silbermünze</span> • 10 Silbermünzen = <span class="text-amber-300 font-semibold">1 Goldmünze</span>
+          </p>
+        </div>
+        <div id="redeemed-summary-pill" class="text-xs sm:text-sm bg-black/40 border border-amber-500/25 rounded-xl px-3.5 py-1.5 text-amber-200/85">
+          Eingelöste Belohnungen: <span id="total-redeemed-count" class="font-bold text-amber-300 tabular-nums">0</span>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+        <!-- LINKS: Pompöse ritterliche Schatztruhe (Detaillierte Kunst-SVG) -->
+        <div class="lg:col-span-3 flex flex-col items-center justify-center">
+          <div id="treasure-chest-visual" class="chest-svg-wrap w-48 sm:w-56 select-none">
+            <svg viewBox="0 0 260 215" class="w-full h-auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Pompöse ritterliche Schatztruhe">
+              <defs>
+                <!-- Leuchtender Schatz-Schein im Hintergrund -->
+                <radialGradient id="chestAura" cx="50%" cy="48%" r="50%">
+                  <stop offset="0%" stop-color="#fde047" stop-opacity="0.55" />
+                  <stop offset="55%" stop-color="#f59e0b" stop-opacity="0.18" />
+                  <stop offset="100%" stop-color="#f59e0b" stop-opacity="0" />
+                </radialGradient>
+                <!-- Edles Eichenholz -->
+                <linearGradient id="oakWood" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="#6b3410" />
+                  <stop offset="45%" stop-color="#472109" />
+                  <stop offset="100%" stop-color="#261104" />
+                </linearGradient>
+                <linearGradient id="oakLid" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="#854318" />
+                  <stop offset="55%" stop-color="#52260b" />
+                  <stop offset="100%" stop-color="#331605" />
+                </linearGradient>
+                <!-- Königliches Ritter-Gold -->
+                <linearGradient id="royalGold" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#fef08a" />
+                  <stop offset="35%" stop-color="#f59e0b" />
+                  <stop offset="70%" stop-color="#b45309" />
+                  <stop offset="100%" stop-color="#fde047" />
+                </linearGradient>
+                <!-- Rubin-Edelstein -->
+                <radialGradient id="rubyGem" cx="35%" cy="35%" r="65%">
+                  <stop offset="0%" stop-color="#fca5a5" />
+                  <stop offset="45%" stop-color="#dc2626" />
+                  <stop offset="100%" stop-color="#7f1d1d" />
+                </radialGradient>
+                <!-- Smaragd-Edelstein -->
+                <radialGradient id="emeraldGem" cx="35%" cy="35%" r="65%">
+                  <stop offset="0%" stop-color="#86efac" />
+                  <stop offset="45%" stop-color="#16a34a" />
+                  <stop offset="100%" stop-color="#14532d" />
+                </radialGradient>
+              </defs>
+
+              <!-- Magischer Goldschimmer hinter der Truhe -->
+              <ellipse cx="130" cy="108" rx="118" ry="88" fill="url(#chestAura)" />
+
+              <!-- Bodenschatten -->
+              <ellipse cx="130" cy="194" rx="106" ry="13" fill="rgba(0,0,0,0.72)" />
+
+              <!-- Gewölbter Ritter-Deckel -->
+              <path d="M36 86 C36 36, 224 36, 224 86 Z" fill="url(#oakLid)" stroke="url(#royalGold)" stroke-width="4" />
+              <!-- Holzmaserung-Linien Deckel -->
+              <path d="M52 72 C75 50, 185 50, 208 72" fill="none" stroke="rgba(255,215,130,0.16)" stroke-width="1.5" />
+
+              <!-- Goldene Deckel-Bänder -->
+              <path d="M74 49 L68 86 L84 86 L88 46 Z" fill="url(#royalGold)" />
+              <path d="M172 46 L176 86 L192 86 L186 49 Z" fill="url(#royalGold)" />
+              <!-- Ritterliche Krone / Lilien-Zierde auf dem Deckelscheitel -->
+              <path d="M112 44 L120 30 L130 40 L140 30 L148 44 Z" fill="url(#royalGold)" stroke="#78350f" stroke-width="1" />
+              <circle cx="130" cy="27" r="4" fill="#fef08a" />
+
+              <!-- Leuchtender Goldschatz-Spalt zwischen Deckel & Unterteil -->
+              <rect x="38" y="83" width="184" height="12" rx="3" fill="#451a03" />
+              <!-- Überquellende Gold- und Silbermünzen im Spalt -->
+              <g>
+                <circle cx="62" cy="89" r="5.5" fill="#facc15" />
+                <circle cx="75" cy="88" r="6" fill="#fde047" />
+                <circle cx="90" cy="90" r="5" fill="#e2e8f0" />
+                <circle cx="104" cy="87" r="6.5" fill="#fbbf24" />
+                <circle cx="118" cy="89" r="6" fill="#fef08a" />
+                <circle cx="144" cy="88" r="6.5" fill="#fde047" />
+                <circle cx="158" cy="90" r="5.5" fill="#cbd5e1" />
+                <circle cx="171" cy="88" r="6" fill="#f59e0b" />
+                <circle cx="186" cy="89" r="5.5" fill="#fef08a" />
+                <circle cx="198" cy="90" r="5" fill="#facc15" />
+              </g>
+              <!-- Goldener Lichtstrahl im Spalt -->
+              <rect x="44" y="85" width="172" height="4" rx="2" fill="#fef9c3" opacity="0.78" />
+
+              <!-- Massiver Unterkasten der Truhe -->
+              <path d="M32 93 L228 93 L218 184 L42 184 Z" fill="url(#oakWood)" stroke="url(#royalGold)" stroke-width="4.5" />
+
+              <!-- Horizontale Plankenfugen -->
+              <line x1="36" y1="124" x2="224" y2="124" stroke="#1c0b02" stroke-width="2.2" />
+              <line x1="39" y1="154" x2="221" y2="154" stroke="#1c0b02" stroke-width="2.2" />
+
+              <!-- Vertikale Ritter-Beschläge mit Nieten -->
+              <path d="M66 93 L72 184 L88 184 L84 93 Z" fill="url(#royalGold)" stroke="#78350f" stroke-width="1" />
+              <path d="M176 93 L172 184 L188 184 L194 93 Z" fill="url(#royalGold)" stroke="#78350f" stroke-width="1" />
+
+              <!-- Seitliche Löwenring-Griffe -->
+              <circle cx="33" cy="136" r="10" fill="none" stroke="url(#royalGold)" stroke-width="4" />
+              <circle cx="227" cy="136" r="10" fill="none" stroke="url(#royalGold)" stroke-width="4" />
+
+              <!-- Eck-Edelsteine (Smaragde) -->
+              <circle cx="77" cy="112" r="4.5" fill="url(#emeraldGem)" stroke="#fef08a" stroke-width="1.2" />
+              <circle cx="183" cy="112" r="4.5" fill="url(#emeraldGem)" stroke="#fef08a" stroke-width="1.2" />
+              <circle cx="79" cy="166" r="4" fill="url(#emeraldGem)" stroke="#fef08a" stroke-width="1.2" />
+              <circle cx="181" cy="166" r="4" fill="url(#emeraldGem)" stroke="#fef08a" stroke-width="1.2" />
+
+              <!-- Zentrales Königliches Wappenschild-Schloss -->
+              <path d="M106 80 L154 80 L154 118 C154 140, 130 154, 130 154 C130 154, 106 140, 106 118 Z"
+                    fill="url(#royalGold)" stroke="#fef9c3" stroke-width="2" />
+              <path d="M113 87 L147 87 L147 116 C147 133, 130 145, 130 145 C130 145, 113 133, 113 116 Z"
+                    fill="#3b1806" />
+              <!-- Rubin im Herzen des Wappens -->
+              <polygon points="130,94 139,106 130,118 121,106" fill="url(#rubyGem)" stroke="#fde047" stroke-width="1.5" />
+              <!-- Schlüsselloch darunter -->
+              <circle cx="130" cy="127" r="3.5" fill="#fde047" />
+              <path d="M128 128 L126.5 137 L133.5 137 L132 128 Z" fill="#fde047" />
+
+              <!-- Massive goldene Klauenfüße -->
+              <path d="M36 182 L58 182 L54 195 L32 195 Z" fill="url(#royalGold)" />
+              <path d="M202 182 L224 182 L228 195 L206 195 Z" fill="url(#royalGold)" />
+
+              <!-- Funkelnde Lichtsterne -->
+              <g fill="#fef9c3">
+                <path d="M52 54 L54 60 L60 62 L54 64 L52 70 L50 64 L44 62 L50 60 Z" opacity="0.9" />
+                <path d="M208 58 L209.5 62.5 L214 64 L209.5 65.5 L208 70 L206.5 65.5 L202 64 L206.5 62.5 Z" opacity="0.85" />
+                <path d="M130 62 L131.5 66 L135.5 67.5 L131.5 69 L130 73 L128.5 69 L124.5 67.5 L128.5 66 Z" opacity="0.95" />
+              </g>
+            </svg>
+          </div>
+          <span class="font-cinzel text-xs uppercase tracking-widest text-amber-300/75 mt-1">Ritterliche Truhe</span>
+        </div>
+
+        <!-- MITTE: Gold- und Silber-Bestand -->
+        <div class="lg:col-span-4 flex flex-col justify-center gap-3.5 bg-black/40 border border-amber-500/25 rounded-2xl p-4 sm:p-5">
+          <div class="text-xs uppercase tracking-widest font-cinzel text-amber-400/80 text-center sm:text-left">
+            Aktueller Schatzbestand
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <!-- Goldmünzen -->
+            <div class="bg-gradient-to-b from-amber-950/65 to-stone-950/90 border border-amber-400/40 rounded-xl p-3.5 flex items-center gap-3 shadow-[inset_0_0_15px_rgba(251,191,36,0.12)]">
+              <div class="w-11 h-11 shrink-0 rounded-full bg-gradient-to-br from-yellow-200 via-amber-400 to-amber-700 p-[2px] shadow-[0_0_14px_rgba(250,204,21,0.55)]">
+                <div class="w-full h-full rounded-full bg-gradient-to-br from-amber-300 to-amber-600 flex items-center justify-center font-cinzel font-extrabold text-amber-950 text-sm border border-yellow-100/60">
+                  G
+                </div>
+              </div>
+              <div>
+                <div id="gold-count" class="font-cinzel text-2xl sm:text-3xl font-bold text-amber-300 tabular-nums leading-none">
+                  0
+                </div>
+                <div class="text-xs font-cinzel tracking-wider uppercase text-amber-200/75 mt-1">Gold</div>
+              </div>
+            </div>
+
+            <!-- Silbermünzen (0-9 Rest) -->
+            <div class="bg-gradient-to-b from-slate-900/65 to-stone-950/90 border border-slate-300/35 rounded-xl p-3.5 flex items-center gap-3 shadow-[inset_0_0_15px_rgba(226,232,240,0.08)]">
+              <div class="w-11 h-11 shrink-0 rounded-full bg-gradient-to-br from-white via-slate-300 to-slate-600 p-[2px] shadow-[0_0_12px_rgba(226,232,240,0.4)]">
+                <div class="w-full h-full rounded-full bg-gradient-to-br from-slate-100 to-slate-400 flex items-center justify-center font-cinzel font-extrabold text-slate-900 text-sm border border-white/80">
+                  S
+                </div>
+              </div>
+              <div>
+                <div id="silver-count" class="font-cinzel text-2xl sm:text-3xl font-bold text-slate-200 tabular-nums leading-none">
+                  0
+                </div>
+                <div class="text-xs font-cinzel tracking-wider uppercase text-slate-300/75 mt-1">Silber</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Gesamtwert in Silber & Letzte Einlösung -->
+          <div class="flex items-center justify-between text-xs sm:text-sm pt-2 border-t border-amber-500/15 text-stone-300">
+            <span>Gesamtwert in Silber:</span>
+            <span class="font-semibold text-slate-200 tabular-nums"><span id="total-silver-equivalent">0</span> Silbermünzen</span>
+          </div>
+          <div id="recent-reward-log" class="text-xs text-amber-300/80 italic min-h-[1.1rem]">
+            Noch keine Belohnung beim Schatzmeister eingelöst.
+          </div>
+        </div>
+
+        <!-- RECHTS: Die 3 einlösbaren Belohnungs-Waren -->
+        <div class="lg:col-span-5 flex flex-col gap-3" id="rewards-shop-list">
+          <!-- Wird dynamisch über JS gerendert -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         SEKTION 3: DIE 4 ROLLEN & TÄGLICHE AUFGABEN (MITTLERER BEREICH)
+         ======================================================================== -->
+    <section aria-labelledby="roles-heading" class="space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 px-1">
+        <div>
+          <h2 id="roles-heading" class="font-cinzel text-2xl sm:text-3xl font-bold text-amber-200 flex items-center gap-2.5">
+            <span class="text-orange-400">⚔</span>
+            Die Vier Pfade &amp; Tägliche Quests
+          </h2>
+          <p class="text-sm sm:text-base text-amber-100/75">
+            Normale Aufgaben sind <span class="text-amber-300 font-semibold">1× täglich</span> erfüllbar (Reset um 00:00 Uhr). Aufgaben mit <span class="inline-block px-1.5 py-0.5 text-xs font-cinzel font-bold rounded bg-amber-500/20 text-amber-300 border border-amber-400/40">+</span> sind <span class="text-amber-300 font-semibold">unbegrenzt oft</span> am Tag ausführbar.
+          </p>
+        </div>
+        <div id="daily-progress-pill" class="text-xs sm:text-sm font-cinzel bg-stone-900/90 border border-amber-500/30 rounded-xl px-3.5 py-2 text-amber-200 shrink-0 self-start sm:self-auto">
+          Heute verdiente XP: <span id="today-xp-earned" class="text-orange-400 font-bold tabular-nums">0</span> XP
+        </div>
+      </div>
+
+      <!-- 4-Spalten-Raster der Charakter-Rollen -->
+      <div id="roles-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-5">
+        <!-- Dynamisch gerendert -->
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         SEKTION 4: DIE 4 TÜRME DER BEREICHE & LEVEL-SYSTEM (UNTERHALB DER AUFGABEN)
+         ======================================================================== -->
+    <section aria-labelledby="towers-heading" class="space-y-4 pt-2">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 px-1">
+        <div>
+          <h2 id="towers-heading" class="font-cinzel text-2xl sm:text-3xl font-bold text-amber-200 flex items-center gap-2.5">
+            <span class="text-amber-400">♜</span>
+            Die Vier Türme der Meisterschaft
+          </h2>
+          <p class="text-sm sm:text-base text-amber-100/75">
+            Jede Etage steht für ein Level (Stufe 1 = 15 XP, Stufe 2 = 20 XP, +5 XP je weiterer Stufe). Alle <span class="text-amber-300 font-semibold">5 Etagen</span> thront eine Prunk-Etage mit <span class="text-amber-300 font-semibold">+30 Bonus XP &amp; +30 Silber</span>!
+          </p>
+        </div>
+        <div class="text-xs text-stone-400 font-cinzel">
+          25 Etagen Grundhöhe • Erweitert sich bei Aufstieg dynamisch
+        </div>
+      </div>
+
+      <!-- 4-Spalten-Raster der imposanten Fantasy-Türme -->
+      <div id="towers-grid" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-5 items-end">
+        <!-- Dynamisch gerendert -->
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         DEZENTER VERWALTUNGS- & CHRONISTEN-FUSSBEREICH (FÜR UNDO & TESTS)
+         ======================================================================== -->
+    <footer class="lotr-panel rounded-2xl p-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm text-stone-400">
+      <div class="flex items-center gap-2 text-center sm:text-left">
+        <span class="text-amber-500/70">✦</span>
+        <span>Spielstand wird automatisch lokal in deiner Chronik gespeichert. Täglicher Aufgaben-Reset um <strong class="text-amber-200/90">00:00 Uhr</strong>.</span>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-center gap-2.5">
+        <button
+          id="undo-action-btn"
+          type="button"
+          disabled
+          class="px-3.5 py-2 rounded-xl font-cinzel text-xs tracking-wider uppercase border border-amber-500/30 bg-stone-900/80 text-amber-200 hover:bg-amber-950/50 hover:border-amber-400 disabled:opacity-40 disabled:pointer-events-none transition"
+        >
+          ↶ Letzte Aktion rückgängig
+        </button>
+
+        <button
+          id="simulate-new-day-btn"
+          type="button"
+          title="Setzt nur die heutigen Aufgaben-Häkchen & Tageszähler zurück wie um 00:00 Uhr (Level & Schatz bleiben erhalten)"
+          class="px-3.5 py-2 rounded-xl font-cinzel text-xs tracking-wider uppercase border border-stone-600/60 bg-stone-900/70 text-stone-300 hover:border-amber-500/50 hover:text-amber-200 transition"
+        >
+          ☀ 00:00 Tages-Reset testen
+        </button>
+
+        <button
+          id="open-reset-modal-btn"
+          type="button"
+          class="px-3.5 py-2 rounded-xl font-cinzel text-xs tracking-wider uppercase border border-red-800/50 bg-red-950/30 text-red-300/85 hover:bg-red-950/60 hover:border-red-500/60 transition"
+        >
+          ✕ Chronik zurücksetzen
+        </button>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ==========================================================================
+       EIGENES FANTASY-MODAL FÜR CHRONIK-RESET (KEIN window.confirm / alert!)
+       ========================================================================== -->
+  <div id="reset-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+    <div class="lotr-panel rounded-2xl max-w-md w-full p-6 border-red-500/40 space-y-4">
+      <div class="flex items-center gap-3 text-red-400">
+        <span class="text-2xl">⚠</span>
+        <h3 class="font-cinzel text-xl font-bold">Gesamte Chronik ins Feuer werfen?</h3>
+      </div>
+      <p class="text-stone-300 text-base leading-relaxed">
+        Möchtest du wirklich deinen gesamten Fortschritt (Gesamtlevel, alle 4 Türme, Gold &amp; Silber sowie eingelöste Belohnungen) vollständig auf Anfang zurücksetzen?
+      </p>
+      <div class="flex items-center justify-end gap-3 pt-2">
+        <button
+          id="cancel-reset-btn"
+          type="button"
+          class="px-4 py-2 rounded-xl font-cinzel text-xs uppercase tracking-wider border border-stone-600 bg-stone-800 text-stone-200 hover:bg-stone-700 transition"
+        >
+          Abbrechen
+        </button>
+        <button
+          id="confirm-reset-btn"
+          type="button"
+          class="px-4 py-2 rounded-xl font-cinzel text-xs uppercase tracking-wider border border-red-500 bg-gradient-to-r from-red-800 to-orange-700 text-white font-bold shadow-[0_0_15px_rgba(220,38,38,0.5)] hover:brightness-110 transition"
+        >
+          Ja, neu beginnen
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* ==========================================================================
+       OMNIGAME — VOLLSTÄNDIGE SPIELLOGIK, PERSISTENZ & RENDERING
+       ========================================================================== */
+
+    const STORAGE_KEY = 'omnigame_lotr_chronicle_v1';
+
+    /**
+     * Definition der 4 Charakter-Rollen, ihrer Aufgaben und Turm-Ästhetik
+     */
+    const ROLES_CONFIG = [
+      {
+        id: 'merchant',
+        name: 'Drachenzähmender Kaufmann',
+        towerName: 'Obsidian-Feste des Drachenfeuers',
+        subtitle: 'Obsidian & Drachenfeuer',
+        cardClass: 'role-card-merchant',
+        skyClass: 'sky-merchant',
+        accentText: 'text-orange-400',
+        accentBorder: 'border-orange-500/45',
+        badgeBg: 'bg-red-950/80 text-orange-300 border-orange-500/40',
+        barGradient: 'from-red-700 via-orange-500 to-amber-300',
+        barGlow: 'shadow-[0_0_12px_rgba(255,90,0,0.75)]',
+        partialStyle: 'background: linear-gradient(90deg, rgba(185,28,28,0.9), rgba(255,106,0,0.92)); box-shadow: 0 0 12px rgba(255,90,0,0.8);',
+        activeRing: 'ring-1 ring-orange-400/90',
+        tasks: [
+          { id: 'm_termin', title: 'Einen Termin legen', xp: 5, repeatable: true },
+          { id: 'm_kunde', title: 'Kunden abschließen', xp: 15, repeatable: true },
+          { id: 'm_training', title: 'Training abhalten', xp: 5, repeatable: true },
+          { id: 'm_omnitask', title: 'OmniTask Aufgabe abschließen', xp: 5, repeatable: true },
+          { id: 'm_lernzyklus', title: 'Lernzyklus finalisieren', xp: 5, repeatable: false }
+        ]
+      },
+      {
+        id: 'knight',
+        name: 'Goldener Ritter',
+        towerName: 'Goldene Sonnenzitadelle',
+        subtitle: 'Königliches Rittergold',
+        cardClass: 'role-card-knight',
+        skyClass: 'sky-knight',
+        accentText: 'text-amber-300',
+        accentBorder: 'border-amber-400/45',
+        badgeBg: 'bg-amber-950/80 text-amber-200 border-amber-400/45',
+        barGradient: 'from-amber-600 via-yellow-400 to-yellow-200',
+        barGlow: 'shadow-[0_0_12px_rgba(250,204,21,0.75)]',
+        partialStyle: 'background: linear-gradient(90deg, rgba(180,83,9,0.9), rgba(250,204,21,0.92)); box-shadow: 0 0 12px rgba(250,204,21,0.8);',
+        activeRing: 'ring-1 ring-yellow-300/90',
+        tasks: [
+          { id: 'k_privat', title: 'Private Erledigungen', xp: 5, repeatable: true },
+          { id: 'k_haushalt', title: 'Zwei Aufgaben im Haushalt', xp: 5, repeatable: false },
+          { id: 'k_sophie', title: 'Sophie Kompliment machen', xp: 5, repeatable: false },
+          { id: 'k_mahlzeit', title: 'Gemeinsame Mahlzeit', xp: 5, repeatable: false },
+          { id: 'k_mutti', title: 'Mutti anrufen', xp: 5, repeatable: false }
+        ]
+      },
+      {
+        id: 'scholar',
+        name: 'Redegewandter Gelehrter',
+        towerName: 'Elfenbeinturm der Weisheit',
+        subtitle: 'Geschnitztes Elfenbein',
+        cardClass: 'role-card-scholar',
+        skyClass: 'sky-scholar',
+        accentText: 'text-amber-50',
+        accentBorder: 'border-stone-200/45',
+        badgeBg: 'bg-stone-800/90 text-amber-50 border-stone-300/40',
+        barGradient: 'from-stone-400 via-amber-100 to-white',
+        barGlow: 'shadow-[0_0_12px_rgba(255,251,235,0.75)]',
+        partialStyle: 'background: linear-gradient(90deg, rgba(214,204,182,0.88), rgba(255,255,255,0.95)); box-shadow: 0 0 12px rgba(255,253,240,0.85);',
+        activeRing: 'ring-1 ring-amber-50/90',
+        tasks: [
+          { id: 's_lernkarten', title: '30 Lernkarten oder Neues Thema', xp: 5, repeatable: false },
+          { id: 's_hochladen', title: 'Neues Thema hochladen', xp: 5, repeatable: false },
+          { id: 's_wort', title: 'Wort des Tages verwenden', xp: 5, repeatable: false },
+          { id: 's_englisch', title: 'Kurzdialog auf Englisch', xp: 5, repeatable: false }
+        ]
+      },
+      {
+        id: 'alchemist',
+        name: 'Bronzener Alchemist',
+        towerName: 'Bronzeschmiede der Vitalität',
+        subtitle: 'Geschmiedete Alchemie-Bronze',
+        cardClass: 'role-card-alchemist',
+        skyClass: 'sky-alchemist',
+        accentText: 'text-amber-500',
+        accentBorder: 'border-amber-600/50',
+        badgeBg: 'bg-orange-950/80 text-amber-300 border-amber-600/45',
+        barGradient: 'from-amber-800 via-amber-600 to-orange-300',
+        barGlow: 'shadow-[0_0_12px_rgba(217,119,6,0.75)]',
+        partialStyle: 'background: linear-gradient(90deg, rgba(146,64,14,0.92), rgba(217,119,6,0.95)); box-shadow: 0 0 12px rgba(217,119,6,0.8);',
+        activeRing: 'ring-1 ring-amber-500/90',
+        tasks: [
+          { id: 'a_aufstehen', title: '7.00Uhr Aufstehen', xp: 10, repeatable: false },
+          { id: 'a_schritte', title: '10000 Schritte', xp: 5, repeatable: false },
+          { id: 'a_training', title: 'Ein Training', xp: 5, repeatable: false },
+          { id: 'a_ernaehrung', title: 'Ernährung einhalten', xp: 5, repeatable: false },
+          { id: 'a_schlafen', title: '23.50Uhr Schlafen', xp: 5, repeatable: false }
+        ]
+      }
+    ];
+
+    /**
+     * Definition der 3 Belohnungs-Waren beim Schatzmeister
+     */
+    const REWARDS_CONFIG = [
+      {
+        id: 'gaming_1h',
+        title: '1h Gaming',
+        costLabel: '3 Gold oder 30 Silber',
+        costSilver: 30,
+        desc: 'Eine wohlverdiente Stunde Spielzeit in fremden Welten.',
+        icon: '🎮'
+      },
+      {
+        id: 'gaming_5h',
+        title: '5h Gaming',
+        costLabel: '12 Gold oder 120 Silber',
+        costSilver: 120,
+        desc: 'Ausgedehnte fünfstündige Gaming-Expedition.',
+        icon: '⚔️'
+      },
+      {
+        id: 'free_day',
+        title: 'Ein freier Tag',
+        costLabel: '25 Gold',
+        costSilver: 250,
+        desc: 'Ein königlicher Ruhetag wie im friedlichen Auenland.',
+        icon: '👑'
+      }
+    ];
+
+    /* ==========================================================================
+       HILFSFUNKTIONEN FÜR DATUM & LEVEL-MATHEMATIK
+       ========================================================================== */
+
+    /**
+     * Gibt den lokalen Kalendertag als "YYYY-MM-DD" zurück (für zuverlässigen 00:00 Reset)
+     */
+    function getLocalDateKey(date = new Date()) {
+      const y = date.getFullYear();
+      const m = String(date.getMonth() + 1).padStart(2, '0');
+      const d = String(date.getDate()).padStart(2, '0');
+      return `${y}-${m}-${d}`;
+    }
+
+    /**
+     * Berechnet die benötigten XP für das nächste Bereichslevel:
+     * Level 1 = 15 XP, Level 2 = 20 XP, Level 3 = 25 XP -> Formel: 10 + 5 * targetLevel
+     */
+    function getRequiredRoleXP(currentLevel) {
+      const targetLevel = currentLevel + 1;
+      return 10 + (5 * targetLevel);
+    }
+
+    /**
+     * Erstellt einen sauberen Start-Spielstand
+     */
+    function createInitialState() {
+      const rolesState = {};
+      ROLES_CONFIG.forEach((role) => {
+        rolesState[role.id] = {
+          level: 0,
+          xp: 0,
+          totalXP: 0
+        };
+      });
+
+      return {
+        overallLevel: 0,
+        overallXP: 0,
+        totalEarnedXP: 0,
+        silverBalance: 0,
+        roles: rolesState,
+        dailyCounts: {},
+        todayEarnedXP: 0,
+        lastDateKey: getLocalDateKey(),
+        rewardsCount: {
+          gaming_1h: 0,
+          gaming_5h: 0,
+          free_day: 0
+        },
+        lastRewardLog: '',
+        soundEnabled: true
+      };
+    }
+
+    /* ==========================================================================
+       ZUSTANDSVERWALTUNG & UNDO-HISTORIE
+       ========================================================================== */
+    let state = loadState();
+    const undoStack = []; // Speichert tiefe Kopien vor Aktionen für sicheres Rückgängigmachen
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return createInitialState();
+        const parsed = JSON.parse(raw);
+        const base = createInitialState();
+
+        // Sanftes Zusammenführen für Zukunftssicherheit
+        const merged = {
+          ...base,
+          ...parsed,
+          roles: { ...base.roles, ...(parsed.roles || {}) },
+          dailyCounts: { ...(parsed.dailyCounts || {}) },
+          rewardsCount: { ...base.rewardsCount, ...(parsed.rewardsCount || {}) }
+        };
+        return merged;
+      } catch (err) {
+        console.warn('Spielstand konnte nicht geladen werden, verwende Standardwerte:', err);
+        return createInitialState();
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (err) {
+        console.warn('Spielstand konnte nicht gespeichert werden:', err);
+      }
+    }
+
+    function pushUndoSnapshot() {
+      const snapshot = JSON.parse(JSON.stringify(state));
+      undoStack.push(snapshot);
+      if (undoStack.length > 20) undoStack.shift();
+      updateUndoButton();
+    }
+
+    function updateUndoButton() {
+      const btn = document.getElementById('undo-action-btn');
+      if (btn) btn.disabled = undoStack.length === 0;
+    }
+
+    /* ==========================================================================
+       PROZEDURALE FANTASY-KLÄNGE (REINE WEB AUDIO API — KEINE EXTERNEN DATEIEN)
+       ========================================================================== */
+    let audioCtx = null;
+
+    function playFantasySound(type) {
+      if (!state.soundEnabled) return;
+      try {
+        if (!audioCtx) {
+          const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+          if (!AudioContextClass) return;
+          audioCtx = new AudioContextClass();
+        }
+        if (audioCtx.state === 'suspended') {
+          audioCtx.resume();
+        }
+
+        const now = audioCtx.currentTime;
+
+        if (type === 'task') {
+          // Heller Münz- & Harfen-Klang
+          const freqs = [523.25, 659.25, 783.99];
+          freqs.forEach((f, idx) => {
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(f, now + idx * 0.045);
+            gain.gain.setValueAtTime(0.08, now + idx * 0.045);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.045 + 0.32);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(now + idx * 0.045);
+            osc.stop(now + idx * 0.045 + 0.34);
+          });
+        } else if (type === 'levelup') {
+          // Epische Fanfare bei Level-Aufstieg
+          const chord = [392.00, 493.88, 587.33, 783.99];
+          chord.forEach((f, idx) => {
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = 'sawtooth';
+            osc.frequency.setValueAtTime(f, now + idx * 0.07);
+            gain.gain.setValueAtTime(0.055, now + idx * 0.07);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.07 + 0.65);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(now + idx * 0.07);
+            osc.stop(now + idx * 0.07 + 0.68);
+          });
+        } else if (type === 'reward') {
+          // Goldtruhen-Klang beim Einlösen
+          const coins = [880, 1174.66, 1318.51];
+          coins.forEach((f, idx) => {
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(f, now + idx * 0.06);
+            gain.gain.setValueAtTime(0.09, now + idx * 0.06);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.06 + 0.38);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(now + idx * 0.06);
+            osc.stop(now + idx * 0.06 + 0.4);
+          });
+        }
+      } catch (e) {
+        // Audio-Fehler still ignorieren
+      }
+    }
+
+    /* ==========================================================================
+       VISUELLE EFFEKTE: TOASTS, SCHWEBENDE XP & SCHATZTRUHEN-REAKTION
+       ========================================================================== */
+
+    function showToast(title, message, variant = 'gold') {
+      const container = document.getElementById('toast-container');
+      if (!container) return;
+
+      const styles = {
+        fire: 'border-orange-500/80 bg-gradient-to-r from-stone-950 via-red-950/95 to-stone-950 shadow-[0_0_25px_rgba(255,106,0,0.45)]',
+        gold: 'border-amber-400/80 bg-gradient-to-r from-stone-950 via-amber-950/95 to-stone-950 shadow-[0_0_25px_rgba(250,204,21,0.4)]',
+        milestone: 'border-yellow-300 bg-gradient-to-r from-amber-950 via-orange-900/95 to-amber-950 shadow-[0_0_30px_rgba(253,224,71,0.65)]'
+      };
+
+      const toast = document.createElement('div');
+      toast.className = `lotr-toast pointer-events-auto rounded-xl border p-3.5 text-amber-100 ${styles[variant] || styles.gold}`;
+      toast.innerHTML = `
+        <div class="flex items-start gap-3">
+          <span class="text-xl leading-none mt-0.5 select-none">${variant === 'fire' ? '🔥' : variant === 'milestone' ? '👑' : '⚜️'}</span>
+          <div class="flex-1 min-w-0">
+            <div class="font-cinzel font-bold text-sm text-amber-200">${title}</div>
+            <div class="text-xs sm:text-sm text-amber-100/90 mt-0.5">${message}</div>
+          </div>
+        </div>
+      `;
+
+      container.appendChild(toast);
+
+      setTimeout(() => {
+        toast.style.transition = 'opacity 0.4s ease, transform 0.4s ease';
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateY(-10px)';
+        setTimeout(() => toast.remove(), 420);
+      }, 4200);
+    }
+
+    function spawnFloatingXP(clientX, clientY, xpText) {
+      const el = document.createElement('div');
+      el.className = 'floating-xp-badge font-cinzel font-bold text-sm sm:text-base px-3 py-1 rounded-full bg-stone-950/90 border border-amber-400/70 text-amber-300 shadow-[0_0_15px_rgba(255,140,0,0.6)]';
+      el.style.left = `${clientX}px`;
+      el.style.top = `${clientY}px`;
+      el.textContent = xpText;
+      document.body.appendChild(el);
+      setTimeout(() => el.remove(), 1300);
+    }
+
+    function animateTreasureChest(mode = 'gain') {
+      const chest = document.getElementById('treasure-chest-visual');
+      if (!chest) return;
+      chest.classList.remove('chest-animate-gain', 'chest-animate-spend');
+      void chest.offsetWidth; // Reflow für Neustart der Animation
+      chest.classList.add(mode === 'spend' ? 'chest-animate-spend' : 'chest-animate-gain');
+    }
+
+    /* ==========================================================================
+       KERNMECHANIK: AUFGABE ABSCHLIESSEN & BELOHNUNG EINLÖSEN
+       ========================================================================== */
+
+    function completeTask(roleId, taskId, event) {
+      // Zuerst prüfen, ob inzwischen Mitternacht war
+      checkMidnightReset();
+
+      const roleCfg = ROLES_CONFIG.find((r) => r.id === roleId);
+      if (!roleCfg) return;
+      const taskCfg = roleCfg.tasks.find((t) => t.id === taskId);
+      if (!taskCfg) return;
+
+      const currentCount = state.dailyCounts[taskId] || 0;
+      if (!taskCfg.repeatable && currentCount >= 1) {
+        return; // Einmalige Tagesaufgabe bereits erledigt
+      }
+
+      pushUndoSnapshot();
+
+      // 1. Tageszähler erhöhen
+      state.dailyCounts[taskId] = currentCount + 1;
+      state.todayEarnedXP += taskCfg.xp;
+
+      // 2. Silbermünzen gutschreiben (1 XP = 1 Silber)
+      state.silverBalance += taskCfg.xp;
+
+      // 3. Gesamtlevel-Fortschritt (100 XP pro Level, alle 5 Level +5 Gold Bonus)
+      state.overallXP += taskCfg.xp;
+      state.totalEarnedXP += taskCfg.xp;
+
+      let leveledUpAny = false;
+
+      while (state.overallXP >= 100) {
+        state.overallXP -= 100;
+        state.overallLevel += 1;
+        leveledUpAny = true;
+
+        showToast(
+          `Gesamtlevel ${state.overallLevel} erreicht!`,
+          'Dein Ruhm in Mittelerde wächst unaufhaltsam.',
+          'fire'
+        );
+
+        if (state.overallLevel % 5 === 0) {
+          // +5 Gold Bonus = +50 Silber in die Schatztruhe
+          state.silverBalance += 50;
+          showToast(
+            `Meilenstein: Gesamtlevel ${state.overallLevel}!`,
+            '+5 Gold Bonus (50 Silber) wurden feierlich in deine Schatztruhe gelegt!',
+            'milestone'
+          );
+        }
+      }
+
+      // 4. Bereichs-/Turm-Fortschritt (Formel: 10 + 5 * Ziellevel; alle 5 Level +30 Bonus XP & +30 Silber)
+      const roleState = state.roles[roleId];
+      roleState.xp += taskCfg.xp;
+      roleState.totalXP += taskCfg.xp;
+
+      let safetyGuard = 0;
+      while (roleState.xp >= getRequiredRoleXP(roleState.level) && safetyGuard < 50) {
+        safetyGuard++;
+        const req = getRequiredRoleXP(roleState.level);
+        roleState.xp -= req;
+        roleState.level += 1;
+        leveledUpAny = true;
+
+        showToast(
+          `${roleCfg.name}: Etage ${roleState.level} erklommen!`,
+          `${roleCfg.towerName} erstrahlt auf Stufe ${roleState.level}.`,
+          'gold'
+        );
+
+        if (roleState.level % 5 === 0) {
+          // Alle 5 Bereichslevel: +30 Bonus XP für den Bereich + 30 Silber in die Schatztruhe
+          roleState.xp += 30;
+          roleState.totalXP += 30;
+          state.silverBalance += 30;
+
+          showToast(
+            `Prunk-Etage ${roleState.level} vollendet!`,
+            `${roleCfg.name} erhält sofort +30 Bonus XP sowie +30 Silber in die Schatztruhe!`,
+            'milestone'
+          );
+        }
+      }
+
+      // Visuelles & akustisches Feedback
+      if (event && typeof event.clientX === 'number' && event.clientX > 0) {
+        spawnFloatingXP(event.clientX, event.clientY, `+${taskCfg.xp} XP • +${taskCfg.xp} Silber`);
+      }
+      animateTreasureChest('gain');
+      playFantasySound(leveledUpAny ? 'levelup' : 'task');
+
+      saveState();
+      renderAll();
+    }
+
+    function redeemReward(rewardId, event) {
+      const reward = REWARDS_CONFIG.find((r) => r.id === rewardId);
+      if (!reward) return;
+
+      if (state.silverBalance < reward.costSilver) {
+        const missing = reward.costSilver - state.silverBalance;
+        showToast(
+          'Nicht genügend Münzen',
+          `Für „${reward.title}“ fehlen dir noch ${missing} Silber (${Math.floor(missing / 10)}G ${missing % 10}S).`,
+          'fire'
+        );
+        return;
+      }
+
+      pushUndoSnapshot();
+
+      state.silverBalance -= reward.costSilver;
+      state.rewardsCount[rewardId] = (state.rewardsCount[rewardId] || 0) + 1;
+
+      const timeStr = new Date().toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' });
+      state.lastRewardLog = `Zuletzt eingelöst: „${reward.title}“ um ${timeStr} Uhr`;
+
+      if (event && typeof event.clientX === 'number' && event.clientX > 0) {
+        spawnFloatingXP(event.clientX, event.clientY, `-${reward.costLabel}`);
+      }
+
+      animateTreasureChest('spend');
+      playFantasySound('reward');
+
+      showToast(
+        `Belohnung eingelöst: ${reward.title}`,
+        `${reward.costLabel} wurden aus der ritterlichen Schatztruhe entnommen. Genieße deine Belohnung!`,
+        'milestone'
+      );
+
+      saveState();
+      renderAll();
+    }
+
+    /* ==========================================================================
+       MITTERNACHTS-RESET (00:00 UHR) & LIVE-COUNTDOWN
+       ========================================================================== */
+
+    function checkMidnightReset(forceSimulate = false) {
+      const currentKey = getLocalDateKey();
+      if (forceSimulate || state.lastDateKey !== currentKey) {
+        state.dailyCounts = {};
+        state.todayEarnedXP = 0;
+        state.lastDateKey = currentKey;
+        saveState();
+        renderAll();
+        showToast(
+          'Ein neuer Tag in Mittelerde!',
+          'Es hat 00:00 Uhr geschlagen — alle täglichen Aufgaben stehen wieder bereit, während deine Türme & Schätze bestehen bleiben.',
+          'gold'
+        );
+      }
+    }
+
+    function updateClockAndCountdown() {
+      const now = new Date();
+
+      // Deutsches Datum anzeigen
+      const dateEl = document.getElementById('current-date-display');
+      if (dateEl) {
+        dateEl.textContent = now.toLocaleDateString('de-DE', {
+          weekday: 'long',
+          day: '2-digit',
+          month: 'long',
+          year: 'numeric'
+        });
+      }
+
+      // Verbleibende Zeit bis 00:00:00 Uhr Lokalzeit
+      const nextMidnight = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1, 0, 0, 0, 0);
+      const diffSec = Math.max(0, Math.floor((nextMidnight - now) / 1000));
+      const hrs = String(Math.floor(diffSec / 3600)).padStart(2, '0');
+      const mins = String(Math.floor((diffSec % 3600) / 60)).padStart(2, '0');
+      const secs = String(diffSec % 60).padStart(2, '0');
+
+      const countdownEl = document.getElementById('midnight-countdown');
+      if (countdownEl) {
+        countdownEl.textContent = `${hrs}:${mins}:${secs}`;
+      }
+
+      // Automatische Prüfung auf Datumswechsel
+      checkMidnightReset(false);
+    }
+
+    /* ==========================================================================
+       ARCHITEKTONISCHE SVG-TURMSPITZEN & ROLLEN-WAPPEN
+       ========================================================================== */
+
+    function getRoleCrestSVG(roleId) {
+      switch (roleId) {
+        case 'merchant':
+          // Drachenflügel & Flamme
+          return `
+            <svg class="w-6 h-6 text-orange-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M12 2C9 6 6 8 6 13a6 6 0 0 0 12 0c0-5-3-7-6-11z" fill="rgba(255,90,0,0.22)"/>
+              <path d="M12 10c-1.5 2-2.5 3-2.5 5a2.5 2.5 0 0 0 5 0c0-2-1-3-2.5-5z" fill="currentColor"/>
+            </svg>`;
+        case 'knight':
+          // Ritterliches Wappenschild & Schwert
+          return `
+            <svg class="w-6 h-6 text-amber-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" fill="rgba(250,204,21,0.18)"/>
+              <path d="M12 6v11M9 9h6"/>
+            </svg>`;
+        case 'scholar':
+          // Elbische Feder & Foliant-Stern
+          return `
+            <svg class="w-6 h-6 text-amber-50" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+              <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" fill="rgba(255,251,235,0.15)"/>
+              <path d="M12 7l1.2 2.6L16 10.8l-2.8 1.2L12 14.6l-1.2-2.6L8 10.8l2.8-1.2L12 7z"/>
+            </svg>`;
+        case 'alchemist':
+          // Alchemistische Phiole & Transmutationsstern
+          return `
+            <svg class="w-6 h-6 text-amber-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M9 3h6M10 3v5.4L5.2 17a2.5 2.5 0 0 0 2.2 3.7h9.2a2.5 2.5 0 0 0 2.2-3.7L14 8.4V3" fill="rgba(217,119,6,0.18)"/>
+              <path d="M7.5 14h9"/>
+            </svg>`;
+        default:
+          return '';
+      }
+    }
+
+    function getTowerSpireSVG(roleId, isCrowned) {
+      const glowFilter = isCrowned ? 'filter: drop-shadow(0 0 10px currentColor);' : 'opacity: 0.78;';
+      switch (roleId) {
+        case 'merchant':
+          // Barad-dûr / Drachenhörner-Krone mit loderndem Auge/Feuer
+          return `
+            <svg viewBox="0 0 140 52" class="w-4/5 mx-auto h-12 text-orange-500" style="${glowFilter}">
+              <path d="M16 50 L28 14 L46 38 L70 22 L94 38 L112 14 L124 50 Z" fill="#1b1113" stroke="${isCrowned ? '#ff7b00' : '#7f1d1d'}" stroke-width="2"/>
+              <ellipse cx="70" cy="24" rx="14" ry="7" fill="${isCrowned ? '#ff5500' : '#450a0a'}" />
+              <ellipse cx="70" cy="24" rx="5" ry="5" fill="${isCrowned ? '#fde047' : '#991b1b'}" />
+            </svg>`;
+        case 'knight':
+          // Minas Tirith Goldene Königsspitze & Sonnenbanner
+          return `
+            <svg viewBox="0 0 140 52" class="w-4/5 mx-auto h-12 text-amber-300" style="${glowFilter}">
+              <polygon points="70,3 88,36 116,26 122,50 18,50 24,26 52,36" fill="${isCrowned ? '#d97706' : '#2b2211'}" stroke="${isCrowned ? '#fef08a' : '#a16207'}" stroke-width="2"/>
+              <circle cx="70" cy="22" r="6" fill="${isCrowned ? '#fef9c3' : '#78350f'}" />
+            </svg>`;
+        case 'scholar':
+          // Filigrane Elfenbein-Spitze von Bruchtal
+          return `
+            <svg viewBox="0 0 140 52" class="w-4/5 mx-auto h-12 text-amber-50" style="${glowFilter}">
+              <path d="M22 50 Q46 34 70 4 Q94 34 118 50 Z" fill="${isCrowned ? '#f5efe0' : '#2a2824'}" stroke="${isCrowned ? '#ffffff' : '#a8a29e'}" stroke-width="2"/>
+              <circle cx="70" cy="28" r="5" fill="${isCrowned ? '#ffffff' : '#57534e'}" />
+            </svg>`;
+        case 'alchemist':
+          // Geschmiedete Bronze-Kuppel mit Astrolabium-Ring
+          return `
+            <svg viewBox="0 0 140 52" class="w-4/5 mx-auto h-12 text-amber-500" style="${glowFilter}">
+              <path d="M22 50 C26 20, 114 20, 118 50 Z" fill="${isCrowned ? '#b45309' : '#261a12'}" stroke="${isCrowned ? '#fdba74' : '#92400e'}" stroke-width="2"/>
+              <circle cx="70" cy="15" r="8" fill="none" stroke="${isCrowned ? '#fde047' : '#92400e'}" stroke-width="2"/>
+              <circle cx="70" cy="15" r="3" fill="${isCrowned ? '#fed7aa' : '#78350f'}"/>
+            </svg>`;
+        default:
+          return '';
+      }
+    }
+
+    /* ==========================================================================
+       VOLLSTÄNDIGES UI-RENDERING
+       ========================================================================== */
+
+    function renderOverallHeader() {
+      const pct = Math.min(100, Math.max(0, state.overallXP));
+      const nextBonus = (Math.floor(state.overallLevel / 5) + 1) * 5;
+
+      document.getElementById('overall-level-badge').textContent = state.overallLevel;
+      document.getElementById('overall-level-text').textContent = state.overallLevel;
+      document.getElementById('next-overall-bonus-level').textContent = nextBonus;
+      document.getElementById('overall-xp-text').textContent = `${state.overallXP} / 100 XP`;
+      document.getElementById('overall-total-xp').textContent = state.totalEarnedXP;
+      document.getElementById('overall-bar-fill').style.width = `${pct}%`;
+      document.getElementById('overall-percent-label').textContent = `${pct}%`;
+
+      document.getElementById('today-xp-earned').textContent = state.todayEarnedXP;
+
+      // Sound-Icon aktualisieren
+      document.getElementById('sound-icon-on').classList.toggle('hidden', !state.soundEnabled);
+      document.getElementById('sound-icon-off').classList.toggle('hidden', state.soundEnabled);
+    }
+
+    function renderTreasuryAndShop() {
+      const gold = Math.floor(state.silverBalance / 10);
+      const silver = state.silverBalance % 10;
+
+      document.getElementById('gold-count').textContent = gold;
+      document.getElementById('silver-count').textContent = silver;
+      document.getElementById('total-silver-equivalent').textContent = state.silverBalance;
+
+      const totalRedeemed = Object.values(state.rewardsCount).reduce((sum, n) => sum + n, 0);
+      document.getElementById('total-redeemed-count').textContent = totalRedeemed;
+
+      const logEl = document.getElementById('recent-reward-log');
+      if (state.lastRewardLog) {
+        logEl.textContent = state.lastRewardLog;
+      } else {
+        logEl.textContent = 'Noch keine Belohnung beim Schatzmeister eingelöst.';
+      }
+
+      const shopContainer = document.getElementById('rewards-shop-list');
+      shopContainer.innerHTML = REWARDS_CONFIG.map((reward) => {
+        const canAfford = state.silverBalance >= reward.costSilver;
+        const missingSilver = Math.max(0, reward.costSilver - state.silverBalance);
+        const redeemedTimes = state.rewardsCount[reward.id] || 0;
+
+        return `
+          <button
+            type="button"
+            data-reward-id="${reward.id}"
+            class="reward-buy-btn w-full text-left rounded-xl p-3.5 border transition-all flex items-center justify-between gap-3 ${
+              canAfford
+                ? 'bg-gradient-to-r from-amber-950/55 via-stone-900/90 to-stone-950 border-amber-400/55 hover:border-amber-300 hover:shadow-[0_0_20px_rgba(250,204,21,0.25)] cursor-pointer'
+                : 'bg-stone-950/65 border-stone-800/80 opacity-60 cursor-not-allowed'
+            }"
+          >
+            <div class="flex items-center gap-3 min-w-0">
+              <div class="w-10 h-10 rounded-xl bg-black/50 border border-amber-500/30 flex items-center justify-center text-xl shrink-0">
+                ${reward.icon}
+              </div>
+              <div class="min-w-0">
+                <div class="flex items-center gap-2 flex-wrap">
+                  <span class="font-cinzel font-bold text-sm sm:text-base ${canAfford ? 'text-amber-200' : 'text-stone-400'}">
+                    ${reward.title}
+                  </span>
+                  ${
+                    redeemedTimes > 0
+                      ? `<span class="text-[11px] px-2 py-0.5 rounded-full bg-amber-500/20 border border-amber-400/35 text-amber-200 tabular-nums">${redeemedTimes}× eingelöst</span>`
+                      : ''
+                  }
+                </div>
+                <div class="text-xs ${canAfford ? 'text-amber-300/90 font-semibold' : 'text-stone-400'}">
+                  Kosten: ${reward.costLabel}
+                </div>
+                ${
+                  !canAfford
+                    ? `<div class="text-[11px] text-orange-400/85 mt-0.5">Noch ${missingSilver} Silber benötigt (${Math.floor(missingSilver / 10)}G ${missingSilver % 10}S)</div>`
+                    : `<div class="text-[11px] text-stone-400 truncate">${reward.desc}</div>`
+                }
+              </div>
+            </div>
+
+            <div class="shrink-0">
+              <span class="inline-block px-3 py-1.5 rounded-lg font-cinzel text-xs font-bold uppercase tracking-wider ${
+                canAfford
+                  ? 'bg-gradient-to-b from-amber-400 to-amber-600 text-stone-950 shadow-[0_0_12px_rgba(245,158,11,0.45)]'
+                  : 'bg-stone-800 text-stone-500 border border-stone-700'
+              }">
+                Einlösen
+              </span>
+            </div>
+          </button>
+        `;
+      }).join('');
+
+      // Klick-Handler für Waren
+      shopContainer.querySelectorAll('.reward-buy-btn').forEach((btn) => {
+        btn.addEventListener('click', (e) => {
+          const rId = btn.getAttribute('data-reward-id');
+          redeemReward(rId, e);
+        });
+      });
+    }
+
+    function renderRolesAndTasks() {
+      const rolesGrid = document.getElementById('roles-grid');
+      rolesGrid.innerHTML = ROLES_CONFIG.map((role) => {
+        const rState = state.roles[role.id];
+        const reqXP = getRequiredRoleXP(rState.level);
+
+        const tasksHTML = role.tasks.map((task) => {
+          const count = state.dailyCounts[task.id] || 0;
+          const isCompletedOnce = !task.repeatable && count >= 1;
+
+          if (task.repeatable) {
+            // Unbegrenzt oft ausführbare "+" Aufgabe
+            return `
+              <button
+                type="button"
+                data-role-id="${role.id}"
+                data-task-id="${task.id}"
+                class="task-item w-full text-left rounded-xl p-3 bg-black/45 hover:bg-black/65 border ${
+                  count > 0 ? role.accentBorder : 'border-stone-700/65 hover:border-amber-400/50'
+                } flex items-center justify-between gap-2.5 group"
+              >
+                <div class="min-w-0 flex-1">
+                  <div class="text-sm sm:text-[15px] font-medium text-stone-100 group-hover:text-white leading-snug">
+                    ${task.title}
+                  </div>
+                  <div class="flex items-center gap-2 mt-1">
+                    <span class="text-xs font-cinzel font-bold ${role.accentText}">+${task.xp} XP +</span>
+                    <span class="text-[11px] px-1.5 py-0.5 rounded bg-stone-800/90 text-stone-300 border border-stone-700 tabular-nums">
+                      Heute: ${count}×
+                    </span>
+                  </div>
+                </div>
+                <div class="w-9 h-9 rounded-lg flex items-center justify-center font-cinzel font-extrabold text-lg shrink-0 border ${role.badgeBg} group-hover:scale-105 transition">
+                  +
+                </div>
+              </button>
+            `;
+          } else {
+            // Einmal pro Tag ausführbare Aufgabe
+            return `
+              <button
+                type="button"
+                data-role-id="${role.id}"
+                data-task-id="${task.id}"
+                ${isCompletedOnce ? 'disabled' : ''}
+                class="task-item w-full text-left rounded-xl p-3 border flex items-center justify-between gap-2.5 ${
+                  isCompletedOnce
+                    ? 'task-locked bg-stone-950/60 border-emerald-700/40 opacity-70 cursor-default'
+                    : 'bg-black/45 hover:bg-black/65 border-stone-700/65 hover:border-amber-400/50 cursor-pointer group'
+                }"
+              >
+                <div class="min-w-0 flex-1">
+                  <div class="text-sm sm:text-[15px] font-medium leading-snug ${
+                    isCompletedOnce ? 'line-through text-stone-400' : 'text-stone-100 group-hover:text-white'
+                  }">
+                    ${task.title}
+                  </div>
+                  <div class="flex items-center gap-2 mt-1">
+                    <span class="text-xs font-cinzel font-bold ${isCompletedOnce ? 'text-emerald-400/85' : role.accentText}">
+                      ${isCompletedOnce ? 'Heute erfüllt' : `+${task.xp} XP`}
+                    </span>
+                  </div>
+                </div>
+                <div class="w-8 h-8 rounded-lg flex items-center justify-center shrink-0 border transition ${
+                  isCompletedOnce
+                    ? 'bg-emerald-950/80 border-emerald-500/60 text-emerald-300'
+                    : 'bg-stone-900/80 border-stone-600/70 text-stone-400 group-hover:border-amber-400 group-hover:text-amber-200'
+                }">
+                  ${isCompletedOnce ? '✓' : '○'}
+                </div>
+              </button>
+            `;
+          }
+        }).join('');
+
+        return `
+          <article class="${role.cardClass} rounded-2xl p-4 sm:p-5 flex flex-col justify-between gap-4">
+            <div>
+              <!-- Rollen-Kopf -->
+              <div class="flex items-start justify-between gap-2 pb-3 mb-3.5 border-b border-white/10">
+                <div class="flex items-center gap-2.5">
+                  <div class="w-10 h-10 rounded-xl bg-black/55 border ${role.accentBorder} flex items-center justify-center shrink-0">
+                    ${getRoleCrestSVG(role.id)}
+                  </div>
+                  <div>
+                    <h3 class="font-cinzel font-bold text-base sm:text-lg leading-tight ${role.accentText}">
+                      ${role.name}
+                    </h3>
+                    <div class="text-xs text-stone-400">${role.subtitle}</div>
+                  </div>
+                </div>
+                <span class="font-cinzel text-xs font-bold px-2.5 py-1 rounded-lg border shrink-0 ${role.badgeBg}">
+                  Lvl ${rState.level}
+                </span>
+              </div>
+
+              <!-- Aufgabenliste -->
+              <div class="space-y-2.5">
+                ${tasksHTML}
+              </div>
+            </div>
+
+            <!-- Kompakter Bereichs-XP Hinweis unten in der Rollen-Karte -->
+            <div class="pt-3 border-t border-white/10 flex items-center justify-between text-xs text-stone-300 tabular-nums">
+              <span>Nächste Etage (${rState.level + 1}):</span>
+              <span class="font-cinzel font-bold ${role.accentText}">${rState.xp} / ${reqXP} XP</span>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      // Klick-Listener für alle aktiven Aufgaben
+      rolesGrid.querySelectorAll('.task-item:not(.task-locked)').forEach((btn) => {
+        btn.addEventListener('click', (e) => {
+          const roleId = btn.getAttribute('data-role-id');
+          const taskId = btn.getAttribute('data-task-id');
+          completeTask(roleId, taskId, e);
+        });
+      });
+    }
+
+    function renderFourTowers() {
+      const towersGrid = document.getElementById('towers-grid');
+
+      towersGrid.innerHTML = ROLES_CONFIG.map((role) => {
+        const rState = state.roles[role.id];
+        const reqXP = getRequiredRoleXP(rState.level);
+        const progressPct = Math.min(100, Math.round((rState.xp / reqXP) * 100));
+        const nextMilestone = (Math.floor(rState.level / 5) + 1) * 5;
+
+        // Grundhöhe 25 Etagen; wächst dynamisch in 5er-Abschnitten mit, falls Level >= 25
+        const totalFloors = Math.max(25, Math.ceil((rState.level + 1) / 5) * 5);
+
+        // Etagen von oben (totalFloors) bis unten (Etage 1) aufbauen
+        const floorsHTML = [];
+        for (let f = totalFloors; f >= 1; f--) {
+          const isMilestone = f % 5 === 0;
+          const isCompleted = f <= rState.level;
+          const isCurrentTarget = f === rState.level + 1;
+
+          let floorClasses = 'tower-floor ';
+          if (isMilestone) floorClasses += 'tower-floor-milestone ';
+
+          if (isCompleted) {
+            floorClasses += isMilestone
+              ? `floor-${role.id}-milestone-lit`
+              : `floor-${role.id}-lit`;
+          } else {
+            floorClasses += isMilestone
+              ? `floor-${role.id}-milestone-unlit`
+              : `floor-${role.id}-unlit`;
+          }
+
+          if (isCurrentTarget) {
+            floorClasses += ` floor-active-current ${role.activeRing}`;
+          }
+
+          // Textfarbe auf hellem Elfenbein-Turm dunkel halten für perfekte Lesbarkeit
+          const litTextColor = role.id === 'scholar' && isCompleted
+            ? 'text-stone-900 font-bold'
+            : isCompleted
+              ? 'text-white font-bold drop-shadow-[0_1px_2px_rgba(0,0,0,0.9)]'
+              : 'text-stone-400/80';
+
+          // Dynamischer Teil-Leuchtbalken auf der aktuell aktiven Etage
+          const partialOverlay = isCurrentTarget && progressPct > 0
+            ? `<div class="floor-partial-fill" style="width: ${progressPct}%; ${role.partialStyle}"></div>`
+            : '';
+
+          // Architektonische Fenster-Lichter in der Mitte normaler Etagen
+          const windowArchHTML = isMilestone
+            ? `
+              <span class="relative z-10 font-cinzel text-[10px] tracking-wider uppercase ${litTextColor}">
+                ★ Etage ${f}
+              </span>
+              <span class="relative z-10 text-[10px] font-cinzel ${litTextColor}">
+                ${isCompleted ? '✦ +30 XP' : '+30 XP'}
+              </span>
+            `
+            : `
+              <span class="relative z-10 text-[9px] font-mono tabular-nums ${litTextColor}">${f}</span>
+              <div class="relative z-10 flex items-center gap-1.5">
+                <span class="w-1.5 h-2.5 rounded-t-full ${isCompleted ? 'bg-yellow-100 shadow-[0_0_6px_#fff]' : 'bg-black/60'}"></span>
+                <span class="w-1.5 h-2.5 rounded-t-full ${isCompleted ? 'bg-yellow-100 shadow-[0_0_6px_#fff]' : 'bg-black/60'}"></span>
+                <span class="w-1.5 h-2.5 rounded-t-full ${isCompleted ? 'bg-yellow-100 shadow-[0_0_6px_#fff]' : 'bg-black/60'}"></span>
+              </div>
+              <span class="relative z-10 text-[9px] tabular-nums ${isCurrentTarget ? 'text-amber-200 font-bold' : 'opacity-0'}">
+                ${isCurrentTarget ? `${progressPct}%` : '•'}
+              </span>
+            `;
+
+          const statusTooltip = isCompleted
+            ? `Etage ${f} erleuchtet (Level erreicht)`
+            : isCurrentTarget
+              ? `Aktuelle Etage ${f}: ${rState.xp} / ${reqXP} XP (${progressPct}%)`
+              : `Etage ${f}${isMilestone ? ' (Prunk-Etage: +30 Bonus XP)' : ''}`;
+
+          floorsHTML.push(`
+            <div class="${floorClasses}" title="${statusTooltip}">
+              ${partialOverlay}
+              ${windowArchHTML}
+            </div>
+          `);
+        }
+
+        return `
+          <div class="${role.cardClass} rounded-2xl p-4 flex flex-col gap-3.5">
+            <!-- Turm-Kopf & Fortschrittsanzeige -->
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <h3 class="font-cinzel font-bold text-sm sm:text-base ${role.accentText} truncate">
+                  ${role.towerName}
+                </h3>
+                <span class="font-cinzel text-xs font-bold px-2.5 py-0.5 rounded-full border shrink-0 ${role.badgeBg}">
+                  Stufe ${rState.level}
+                </span>
+              </div>
+              <div class="text-xs text-stone-400 mt-0.5">${role.name}</div>
+
+              <!-- Farblich leuchtender Bereichs-Fortschrittsbalken -->
+              <div class="mt-3">
+                <div class="flex items-center justify-between text-xs mb-1 tabular-nums">
+                  <span class="text-stone-300">Bis Etage <strong class="${role.accentText}">${rState.level + 1}</strong>:</span>
+                  <span class="font-cinzel font-bold ${role.accentText}">${rState.xp} / ${reqXP} XP (${progressPct}%)</span>
+                </div>
+                <div class="h-2.5 rounded-full bg-black/70 border border-white/10 overflow-hidden p-[1px]">
+                  <div
+                    class="h-full rounded-full bg-gradient-to-r ${role.barGradient} ${role.barGlow} transition-all duration-500"
+                    style="width: ${progressPct}%"
+                  ></div>
+                </div>
+                <div class="flex items-center justify-between text-[11px] text-stone-400 mt-1">
+                  <span>Nächster +30 XP Bonus: <strong class="text-amber-200/90">Etage ${nextMilestone}</strong></span>
+                  <span class="tabular-nums">Gesamt: ${rState.totalXP} XP</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Architektonischer Turm mit 25+ Etagen -->
+            <div class="tower-viewport ${role.skyClass} flex flex-col items-center">
+              <!-- Individuelle Turmspitze -->
+              ${getTowerSpireSVG(role.id, rState.level >= totalFloors)}
+
+              <!-- Alle Etagen von oben nach unten -->
+              <div class="w-full flex flex-col items-center">
+                ${floorsHTML.join('')}
+              </div>
+
+              <!-- Massives Fundament des Turms -->
+              <div class="w-[96%] h-4 mt-0.5 rounded-b-md bg-gradient-to-r from-stone-900 via-stone-700 to-stone-900 border border-white/15 flex items-center justify-center">
+                <span class="text-[9px] font-cinzel tracking-[0.25em] text-amber-200/60 uppercase">Fundament</span>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderAll() {
+      renderOverallHeader();
+      renderTreasuryAndShop();
+      renderRolesAndTasks();
+      renderFourTowers();
+      updateUndoButton();
+    }
+
+    /* ==========================================================================
+       ATMOSPHÄRISCHES HINTERGRUND-PARTIKELSYSTEM (FUNKEN & STERNENSTAUB)
+       ========================================================================== */
+    function initEmberCanvas() {
+      const canvas = document.getElementById('ember-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      let particles = [];
+
+      function resizeCanvas() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+      }
+      resizeCanvas();
+      window.addEventListener('resize', resizeCanvas);
+
+      const count = 42;
+      for (let i = 0; i < count; i++) {
+        particles.push({
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height,
+          r: Math.random() * 1.9 + 0.6,
+          vy: -(Math.random() * 0.35 + 0.12),
+          vx: (Math.random() - 0.5) * 0.25,
+          alpha: Math.random() * 0.55 + 0.15,
+          hue: Math.random() > 0.45 ? '255, 145, 40' : '253, 224, 110'
+        });
+      }
+
+      function animateParticles() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        for (const p of particles) {
+          p.x += p.vx;
+          p.y += p.vy;
+          if (p.y < -10) {
+            p.y = canvas.height + 10;
+            p.x = Math.random() * canvas.width;
+          }
+          if (p.x < -10) p.x = canvas.width + 10;
+          if (p.x > canvas.width + 10) p.x = -10;
+
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(${p.hue}, ${p.alpha})`;
+          ctx.fill();
+        }
+        requestAnimationFrame(animateParticles);
+      }
+
+      animateParticles();
+    }
+
+    /* ==========================================================================
+       INITIALISIERUNG & EVENT-LISTENER
+       ========================================================================== */
+    window.addEventListener('load', () => {
+      // Beim Start sofort prüfen, ob ein neuer Kalendertag begonnen hat
+      checkMidnightReset(false);
+      renderAll();
+      updateClockAndCountdown();
+      setInterval(updateClockAndCountdown, 1000);
+      initEmberCanvas();
+
+      // Sound Ein/Aus
+      document.getElementById('sound-toggle-btn').addEventListener('click', () => {
+        state.soundEnabled = !state.soundEnabled;
+        saveState();
+        renderOverallHeader();
+      });
+
+      // Letzte Aktion rückgängig machen
+      document.getElementById('undo-action-btn').addEventListener('click', () => {
+        if (undoStack.length === 0) return;
+        state = undoStack.pop();
+        saveState();
+        renderAll();
+        showToast('Zeit zurückgedreht', 'Deine letzte Aktion wurde rückgängig gemacht.', 'gold');
+      });
+
+      // 00:00 Uhr Tages-Reset für Testzwecke simulieren
+      document.getElementById('simulate-new-day-btn').addEventListener('click', () => {
+        pushUndoSnapshot();
+        checkMidnightReset(true);
+      });
+
+      // Eigenes Modal zum vollständigen Zurücksetzen der Chronik
+      const modal = document.getElementById('reset-modal');
+      document.getElementById('open-reset-modal-btn').addEventListener('click', () => {
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      });
+
+      document.getElementById('cancel-reset-btn').addEventListener('click', () => {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      });
+
+      document.getElementById('confirm-reset-btn').addEventListener('click', () => {
+        undoStack.length = 0;
+        state = createInitialState();
+        saveState();
+        renderAll();
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+        showToast('Neue Chronik begonnen', 'Alle Level, Türme und Schätze wurden auf Anfang gesetzt.', 'fire');
+      });
+    });
+  </script>
+</body>
+</html>
